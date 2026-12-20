@@ -1,8 +1,8 @@
 # Noor Kids test report
 
-Run: 2026-12-20 16:37, headless Chrome, phone size 390×844 unless stated.
+Run: 2026-12-20 17:01, headless Chrome, phone size 390×844 unless stated.
 
-**106 of 106 checks passed.**
+**123 of 123 checks passed.**
 
 | # | Area | Check | Result | Note |
 |---|---|---|---|---|
@@ -103,12 +103,29 @@ Run: 2026-12-20 16:37, headless Chrome, phone size 390×844 unless stated.
 | 95 | Layout | Buttons big enough to tap at 1280px | ✅ Pass |  |
 | 96 | Theme | Dark mode uses a dark background | ✅ Pass |  |
 | 97 | Offline | Whole app works with internet blocked | ✅ Pass |  |
-| 98 | Access | Page language and title set | ✅ Pass |  |
-| 99 | Access | Arabic text marked right-to-left | ✅ Pass |  |
-| 100 | Access | Current tab is announced (aria-current) | ✅ Pass |  |
-| 101 | Access | Star pop-ups are announced (role=status) | ✅ Pass |  |
-| 102 | Install | Offline helper (service worker) installs | ✅ Pass |  |
-| 103 | Install | App and all 36 audio files saved for offline | ✅ Pass |  |
-| 104 | Install | App opens with no internet after first visit | ✅ Pass |  |
-| 105 | Install | Audio plays with no internet (from saved copy) | ✅ Pass |  |
-| 106 | Install | App manifest has name and icons (Add to Home Screen) | ✅ Pass |  |
+| 98 | Help | Today shows the install banner | ✅ Pass |  |
+| 99 | Help | Hiding the banner is remembered | ✅ Pass |  |
+| 100 | Help | Help page shows "Help and install" | ✅ Pass |  |
+| 101 | Help | Help page shows "Put Noor Kids on your phone" | ✅ Pass |  |
+| 102 | Help | Help page shows "How to use" | ✅ Pass |  |
+| 103 | Help | Help page shows "How to earn stars" | ✅ Pass |  |
+| 104 | Help | Help page shows "For parents" | ✅ Pass |  |
+| 105 | Help | Help page shows "Share Noor Kids" | ✅ Pass |  |
+| 106 | Help | Help page shows "About" | ✅ Pass |  |
+| 107 | Help | Install steps for iPhone, Android and computer | ✅ Pass |  |
+| 108 | Help | Steps for this device are opened first | ✅ Pass |  |
+| 109 | Help | Offline status is shown | ✅ Pass |  |
+| 110 | Help | WhatsApp button shares the app link | ✅ Pass |  |
+| 111 | Help | Copy link button present | ✅ Pass |  |
+| 112 | Help | Star rewards table has 10 rows | ✅ Pass |  |
+| 113 | Help | On Android, Android steps open first | ✅ Pass |  |
+| 114 | Help | On iPhone, iPhone steps open first | ✅ Pass |  |
+| 115 | Access | Page language and title set | ✅ Pass |  |
+| 116 | Access | Arabic text marked right-to-left | ✅ Pass |  |
+| 117 | Access | Current tab is announced (aria-current) | ✅ Pass |  |
+| 118 | Access | Star pop-ups are announced (role=status) | ✅ Pass |  |
+| 119 | Install | Offline helper (service worker) installs | ✅ Pass |  |
+| 120 | Install | App and all 36 audio files saved for offline | ✅ Pass |  |
+| 121 | Install | App opens with no internet after first visit | ✅ Pass |  |
+| 122 | Install | Audio plays with no internet (from saved copy) | ✅ Pass |  |
+| 123 | Install | App manifest has name and icons (Add to Home Screen) | ✅ Pass |  |

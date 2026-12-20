@@ -10,7 +10,7 @@ A free Islamic learning app for children aged 3–12: daily duas, morning, eveni
 | `audio/` | 36 trimmed recordings used by the app |
 | `sw.js` | Saves the app and audio on the phone so it works offline |
 | `manifest.webmanifest`, `icons/` | Name and icon for "Add to Home Screen" |
-| `TEST_REPORT.md` | Results of the automated tests |
+| `TEST_REPORT.md` | Results of the automated tests (123 checks) |
 | `tests/test_noor.py` | The automated test suite |
 
 ## Put it on GitHub Pages

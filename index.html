@@ -12,6 +12,20 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Noor Kids">
+<meta name="description" content="Daily duas, adhkar, short surahs and the 99 Names of Allah for children, with audio. Works offline.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Noor Kids">
+<meta property="og:title" content="Noor Kids – Islamic learning app for children">
+<meta property="og:description" content="Daily duas, adhkar, short surahs and the 99 Names of Allah, with audio. English and Malayalam. Works offline.">
+<meta property="og:url" content="https://barkathlabs-web.github.io/Noor-Kids/">
+<meta property="og:image" content="https://barkathlabs-web.github.io/Noor-Kids/icons/preview.jpg">
+<meta property="og:image:secure_url" content="https://barkathlabs-web.github.io/Noor-Kids/icons/preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Noor Kids: a crescent moon and mosque on a night sky">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://barkathlabs-web.github.io/Noor-Kids/icons/preview.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Malayalam:wght@500;700&family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -36,8 +50,11 @@ header svg.scene{display:block;width:100%;height:auto;max-height:200px;order:2;m
 .hi .wrap{width:100%;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .hi h1{font-size:clamp(30px,6vw,46px);font-weight:800}
 .hi p{margin:4px 0 0;color:#e5ddff;font-size:16px}
+.hi .hij{margin:2px 0 0;color:#ffe9a8;font-weight:700;font-size:16px;line-height:1.5}
+.hi .hij .ar{line-height:1.4;font-size:18px;white-space:nowrap;display:inline-block}
 .tops{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-.helpb{width:44px;height:44px;border-radius:50%;background:#ffffff26;color:#fff;font-weight:800;font-size:22px;padding:0}
+.helpb{display:flex;align-items:center;gap:6px;min-height:40px;border-radius:999px;background:#ffffff26;color:#fff;font-weight:800;font-size:16px;padding:0 14px 0 10px}
+.helpb svg{width:20px;height:20px}
 .pill{background:var(--sun);color:#2a1f5c;border-radius:999px;padding:6px 14px;font-weight:800;display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:18px}
 .pill svg{width:22px;height:22px}
 .nameRow{margin-top:10px;display:flex;gap:8px}
@@ -61,17 +78,17 @@ header svg.scene{display:block;width:100%;height:auto;max-height:200px;order:2;m
     <path d="M400 105V84" stroke="#ffc83d" stroke-width="4"/><circle cx="400" cy="80" r="6" fill="#ffc83d"/>
     <path d="M384 270V232Q400 212 416 232V270Z" fill="#3b2d8f"/>
     <g fill="#ffc83d"><path d="M335 228q10-14 20 0v18h-20z"/><path d="M445 228q10-14 20 0v18h-20z"/></g>
-    <g stroke="#ffe9a8" stroke-width="2"><path d="M120 0V70"/><path d="M160 0V40"/></g>
-    <g fill="#ffc83d"><rect x="110" y="70" width="20" height="28" rx="6"/><rect x="150" y="40" width="20" height="28" rx="6"/></g>
+    <g stroke="#ffe9a8" stroke-width="2"><path d="M760 0V150"/><path d="M790 0V110"/></g>
+    <g fill="#ffc83d"><rect x="750" y="150" width="20" height="28" rx="6"/><rect x="780" y="110" width="20" height="28" rx="6"/></g>
   </svg>
   <div class="hi"><div class="wrap">
     <div>
       <h1 id="greet">Assalamu alaikum!</h1>
-      <p id="dateLine"></p>
+      <p id="dateLine"></p><p id="hijri" class="hij"></p>
       <button class="who" id="who" data-tab="me">Switch child</button>
     </div>
     <div class="tops"><div class="pill" aria-label="Stars"><svg viewBox="0 0 24 24"><path fill="#ff6b4f" d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg><span id="starCount">0</span></div>
-    <button class="helpb" id="helpBtn" data-tab="help" aria-label="Help and install">?</button></div>
+    <button class="helpb" id="helpBtn" data-tab="help" aria-label="Help and install"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 11v6M12 7.2v.1" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Help</button></div>
   </div></div>
 </header>
 
@@ -133,6 +150,8 @@ main{padding-top:20px}
 .lvl button{background:var(--bg);color:var(--ink);border:2px solid var(--line);font-weight:700;padding:6px;line-height:1.2}
 .lvl button[aria-pressed=true]{border-color:var(--coral);background:light-dark(#ffe9e3,#4a2b4a)}
 .field{font:inherit;font-size:16px;width:100%;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:8px 12px;min-height:44px}
+.lang-ml body{font-family:"Baloo 2","Noto Sans Malayalam","Malayalam Sangam MN","Kartika",system-ui,sans-serif}
+.lang-ml h1,.lang-ml h2,.lang-ml h3{line-height:1.3}
 .ml{font-family:"Noto Sans Malayalam","Malayalam Sangam MN","Kartika",sans-serif;line-height:1.5}
 .lang{display:inline-flex;background:var(--bg);border:2px solid var(--line);border-radius:999px;padding:3px;margin:6px 0 4px}
 .lang button{background:none;color:var(--ink);border-radius:999px;padding:0 14px;font-weight:700;min-height:38px}
@@ -153,8 +172,13 @@ main{padding-top:20px}
 .rw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;margin-top:8px}
 .rw b{color:var(--coral);text-align:end}
 .share{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
-.share a,.share button{display:grid;place-items:center;min-height:48px;border-radius:16px;font-weight:800;text-decoration:none;background:var(--mint);color:#fff}
+.share a,.share button{display:grid;place-items:center;min-height:48px;border-radius:16px;font-weight:800;font-size:16px;line-height:1.2;padding:4px 8px;text-decoration:none;background:var(--mint);color:#fff}
 .share button{background:var(--sky)}
+.share a.wa{background:#25d366;display:flex;gap:8px;justify-content:center;align-items:center}
+.share a.wa svg{width:24px;height:24px;flex:none}
+.getapp{border-color:var(--sun);border-width:3px}
+.gaFoot{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px}
+.lnk{background:none;color:var(--soft);font-weight:700;text-decoration:underline;padding:0;min-height:40px}
 .hint{display:flex;gap:12px;align-items:center;background:var(--sky);color:#fff;border-radius:20px;padding:14px 16px;margin-bottom:16px}
 .hint p{margin:0;flex:1;font-weight:700;line-height:1.3}
 .hint button{background:var(--sun);color:#2a1f5c;font-weight:800;padding:0 14px}
@@ -174,7 +198,7 @@ nav .wrap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;pad
 nav button{background:none;color:var(--soft);font-weight:700;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0}
 nav button svg{width:26px;height:26px}
 nav button[aria-current=page]{color:var(--coral);background:light-dark(#fff1e6,#33296e)}
-.toast{position:fixed;left:50%;top:20px;transform:translate(-50%,-150%);background:var(--sun);color:#2a1f5c;font-weight:800;font-size:20px;padding:10px 22px;border-radius:999px;z-index:9;width:max-content;max-width:92vw;text-align:center;transition:transform .35s cubic-bezier(.3,1.6,.6,1);box-shadow:0 8px 24px #0003}
+.toast{position:fixed;left:50%;top:20px;transform:translate(-50%,-250%);background:var(--sun);color:#2a1f5c;font-weight:800;font-size:20px;padding:10px 22px;border-radius:999px;z-index:9;width:max-content;max-width:92vw;text-align:center;transition:transform .35s cubic-bezier(.3,1.6,.6,1);box-shadow:0 8px 24px #0003}
 .toast.show{transform:translate(-50%,0)}
 </style>
 <nav aria-label="Sections"><div class="wrap" id="tabs"></div></nav>
@@ -274,6 +298,31 @@ const LV={eat:1,sneeze:1,wcout:1,learn:1,sleep:1,parents:2,masjid:2,out:2,wake:2
 const BADGES=[[5,'First light','#ffc83d'],[20,'Little lantern','#ff6b4f'],[50,'Crescent moon','#2bb39a'],[100,'Bright star','#7b6cf0'],[200,'Quran garden','#2bb39a'],[365,'Noor champion','#ff6b4f']];
 const STAR='<path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/>';
 const QUIZ_DAILY=15;
+const HM_EN=['Muharram','Safar','Rabi‘ al-Awwal','Rabi‘ al-Akhir','Jumada al-Ula','Jumada al-Akhirah','Rajab','Sha‘ban','Ramadan','Shawwal','Dhul-Qa‘dah','Dhul-Hijjah'];
+const HM_AR=['مُحَرَّم','صَفَر','رَبِيع الأَوَّل','رَبِيع الآخِر','جُمَادَى الأُولَى','جُمَادَى الآخِرَة','رَجَب','شَعْبَان','رَمَضَان','شَوَّال','ذُو القَعْدَة','ذُو الحِجَّة'];
+function hijAdj(){try{return +(localStorage.getItem('noorKids.hijri')||0)}catch(e){return 0}}
+function hijri(d){
+  try{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+hijAdj());
+    const p=Object.fromEntries(new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(x).map(q=>[q.type,q.value]));
+    const dd=+p.day,mm=+p.month,yy=parseInt(p.year);if(!dd||!mm||!yy)return null;
+    const ar=n=>n.toLocaleString('ar-EG',{useGrouping:false});
+    return {en:`${dd} ${HM_EN[mm-1]} ${yy} AH`,ar:`${ar(dd)} ${HM_AR[mm-1]} ${ar(yy)} هـ`};
+  }catch(e){return null}
+}
+function showDates(){
+  const h=hijri(now),el=document.getElementById('hijri');
+  if(el)el.innerHTML=h?`<span>${esc(h.en)}</span> · <bdi class="ar" dir="rtl">${h.ar}</bdi>`:'';
+}
+let LANG='en'; // Malayalam mode is ready but switched off for now
+const MLUI={"Today": "ഇന്ന്", "Duas": "ദുആകൾ", "Quran": "ഖുർആൻ", "Lessons": "പാഠങ്ങൾ", "Play": "കളി", "Me": "ഞാൻ", "Switch child": "കുട്ടിയെ മാറ്റുക", "Help and install": "സഹായവും ഇൻസ്റ്റാളും", "▶ Listen": "▶ കേൾക്കുക", "↻ Repeat 3×": "↻ 3 തവണ", "■ Stop": "■ നിർത്തുക", "Dua of the day": "ഇന്നത്തെ ദുആ", "Dua": "ദുആ", "Tip:": "ടിപ്പ്:", "I said this dua today  +3": "ഇന്ന് ഈ ദുആ ചൊല്ലി  +3", "You said it today. MashaAllah!": "ഇന്ന് ചൊല്ലി. മാശാഅല്ലാഹ്!", "I know it by heart  +5": "എനിക്ക് മനഃപാഠമാണ്  +5", "I know it by heart ✓": "എനിക്ക് മനഃപാഠമാണ് ✓", "Today’s little lesson": "ഇന്നത്തെ ചെറിയ പാഠം", "Lesson": "പാഠം", "Your mission:": "നിന്റെ ദൗത്യം:", "I did my mission  +2": "ദൗത്യം ചെയ്തു  +2", "Mission done. Well done!": "ദൗത്യം പൂർത്തിയായി. നന്നായി!", "Mission idea:": "ദൗത്യം:", "Name of Allah for today": "ഇന്നത്തെ അല്ലാഹുവിന്റെ നാമം", "I learned this name  +2": "ഈ നാമം പഠിച്ചു  +2", "I learned this name ✓": "ഈ നാമം പഠിച്ചു ✓", "See all 99 names": "99 നാമങ്ങളും കാണുക", "My good deeds today": "ഇന്നത്തെ എന്റെ നന്മകൾ", "Tap each one you did. +1 star each.": "ചെയ്തവ ഓരോന്നും തൊടുക. ഓരോന്നിനും +1 നക്ഷത്രം.", "Quran goal": "ഖുർആൻ ലക്ഷ്യം", "Keep going with": "തുടരാം:", "Practise now": "ഇപ്പോൾ പരിശീലിക്കുക", "This morning": "ഇന്ന് രാവിലെ", "This evening": "ഇന്ന് വൈകുന്നേരം", "Morning adhkar": "രാവിലത്തെ അദ്കാർ", "Evening adhkar": "വൈകുന്നേരത്തെ അദ്കാർ", "After salah adhkar": "നമസ്കാര ശേഷമുള്ള അദ്കാർ", "Say my adhkar": "എന്റെ അദ്കാർ ചൊല്ലാം", "See my adhkar": "എന്റെ അദ്കാർ കാണുക", "All done. Allah is protecting you! MashaAllah": "എല്ലാം കഴിഞ്ഞു. അല്ലാഹു നിന്നെ കാക്കുന്നു! മാശാഅല്ലാഹ്", "Put Noor Kids on your home screen so it works without internet.": "ഇന്റർനെറ്റ് ഇല്ലാതെയും പ്രവർത്തിക്കാൻ നൂർ കിഡ്സ് ഹോം സ്ക്രീനിൽ വെക്കുക.", "How": "എങ്ങനെ", "My dua book": "എന്റെ ദുആ പുസ്തകം", "After Fajr": "സുബ്ഹിക്ക് ശേഷം", "After Asr": "അസ്റിന് ശേഷം", "After salah": "നമസ്കാര ശേഷം", "After each prayer": "ഓരോ നമസ്കാരത്തിനും ശേഷം", "Done today ✓": "ഇന്ന് ചെയ്തു ✓", "For bigger kids, try when you’re ready:": "മുതിർന്ന കുട്ടികൾക്ക്, തയ്യാറാകുമ്പോൾ ശ്രമിക്കുക:", "← All duas": "← എല്ലാ ദുആകളും", "← My dua book": "← എന്റെ ദുആ പുസ്തകം", "Once": "ഒരു തവണ", "times": "തവണ", "I said it": "ചൊല്ലി", "Done ✓": "കഴിഞ്ഞു ✓", "Tap after each one": "ഓരോന്നിനും ശേഷം തൊടുക", "Say them after Fajr, before the sun gets high.": "സുബ്ഹിക്ക് ശേഷം, സൂര്യൻ ഉയരുന്നതിന് മുമ്പ് ചൊല്ലുക.", "Say them after Asr, before or after Maghrib.": "അസ്റിന് ശേഷം, മഗ്‌രിബിന് മുമ്പോ ശേഷമോ ചൊല്ലുക.", "Say them after each fard prayer, in this order.": "ഓരോ ഫർള് നമസ്കാരത്തിനും ശേഷം ഈ ക്രമത്തിൽ ചൊല്ലുക.", "{a} of {b} done. Finish all for +5 stars.": "{b}-ൽ {a} കഴിഞ്ഞു. എല്ലാം പൂർത്തിയാക്കിയാൽ +5 നക്ഷത്രം.", "{a} of {b} done. Allah protects those who remember Him.": "{b}-ൽ {a} കഴിഞ്ഞു. തന്നെ ഓർക്കുന്നവരെ അല്ലാഹു കാക്കുന്നു.", "Quran corner": "ഖുർആൻ കോർണർ", "Alif Ba: Arabic letters": "അലിഫ് ബാ: അറബി അക്ഷരങ്ങൾ", "letters learned": "അക്ഷരങ്ങൾ പഠിച്ചു", "ayahs practised": "ആയത്തുകൾ പരിശീലിച്ചു", "Next surahs, when you’re ready:": "അടുത്ത സൂറത്തുകൾ, തയ്യാറാകുമ്പോൾ:", "← Quran corner": "← ഖുർആൻ കോർണർ", "Surah": "സൂറത്ത്", "Listen first, then read along.": "ആദ്യം കേൾക്കുക, പിന്നെ കൂടെ ഓതുക.", "What it teaches:": "ഇത് പഠിപ്പിക്കുന്നത്:", "Read each ayah 3 times, then tap it.": "ഓരോ ആയത്തും 3 തവണ ഓതിയ ശേഷം തൊടുക.", "I memorised this surah  +10": "ഈ സൂറത്ത് മനഃപാഠമാക്കി  +10", "Memorised! MashaAllah ✓": "മനഃപാഠമാക്കി! മാശാഅല്ലാഹ് ✓", "Alif Ba": "അലിഫ് ബാ", "Arabic letters": "അറബി അക്ഷരങ്ങൾ", "Say each letter out loud, then tap it. {n} of 28 learned.": "ഓരോ അക്ഷരവും ഉറക്കെ പറഞ്ഞ ശേഷം തൊടുക. 28-ൽ {n} പഠിച്ചു.", "Little lessons": "ചെറിയ പാഠങ്ങൾ", "← Little lessons": "← ചെറിയ പാഠങ്ങൾ", "The 99 Names of Allah": "അല്ലാഹുവിന്റെ 99 നാമങ്ങൾ", "names learned": "നാമങ്ങൾ പഠിച്ചു", "The Prophet ﷺ said Allah has 99 names, and whoever learns them will enter Jannah.": "അല്ലാഹുവിന് 99 നാമങ്ങളുണ്ടെന്നും അവ പഠിക്കുന്നവർ ജന്നത്തിൽ പ്രവേശിക്കുമെന്നും നബി ﷺ പറഞ്ഞു.", "Say each name and its meaning, then tap it. {n} of 99 learned.": "ഓരോ നാമവും അർത്ഥവും പറഞ്ഞ ശേഷം തൊടുക. 99-ൽ {n} പഠിച്ചു.", "Parents: this list follows the narration in Tirmidhi that most books use.": "രക്ഷിതാക്കൾക്ക്: മിക്ക പുസ്തകങ്ങളും ഉപയോഗിക്കുന്ന തിർമിദിയിലെ നിവേദനമാണ് ഈ പട്ടിക.", "Malayalam meanings are simple explanations for children. Parents, please check them with your teacher.": "മലയാളം അർത്ഥങ്ങൾ കുട്ടികൾക്കുള്ള ലളിതമായ വിശദീകരണങ്ങളാണ്. രക്ഷിതാക്കൾ ദയവായി ഉസ്താദിനെ കാണിച്ച് ഉറപ്പുവരുത്തുക.", "English": "English", "Both": "രണ്ടും", "Play and learn": "കളിച്ച് പഠിക്കാം", "Each right answer is +1 star (up to {a} a day). Today: {b}/{a}.": "ഓരോ ശരിയുത്തരത്തിനും +1 നക്ഷത്രം (ദിവസം {a} വരെ). ഇന്ന്: {b}/{a}.", "Dua match": "ദുആ കണ്ടെത്താം", "Pick the right dua": "ശരിയായ ദുആ തിരഞ്ഞെടുക്കുക", "What comes next?": "അടുത്തത് ഏത്?", "Finish the ayah": "ആയത്ത് പൂർത്തിയാക്കുക", "Letter quiz": "അക്ഷര ക്വിസ്", "Name the letter": "അക്ഷരത്തിന്റെ പേര് പറയുക", "Good manners": "നല്ല സ്വഭാവം", "Match the lesson": "പാഠം കണ്ടെത്തുക", "Names of Allah": "അല്ലാഹുവിന്റെ നാമങ്ങൾ", "Pick the meaning": "അർത്ഥം തിരഞ്ഞെടുക്കുക", "Surprise mix": "സർപ്രൈസ് മിക്സ്", "A bit of everything": "എല്ലാത്തിൽ നിന്നും കുറച്ച്", "Question {a} of 5": "ചോദ്യം {a} / 5", "← All games": "← എല്ലാ കളികളും", "Correct! +1 star": "ശരി! +1 നക്ഷത്രം", "Not quite. The green one is right.": "അല്ല. പച്ച നിറത്തിലുള്ളതാണ് ശരി.", "Next question": "അടുത്ത ചോദ്യം", "See my score": "എന്റെ സ്കോർ കാണുക", "Round finished": "റൗണ്ട് കഴിഞ്ഞു", "Perfect! MashaAllah!": "മുഴുവൻ ശരി! മാശാഅല്ലാഹ്!", "Great job! Keep going!": "നന്നായി! തുടരൂ!", "Good try! Practise and play again.": "നല്ല ശ്രമം! പരിശീലിച്ച് വീണ്ടും കളിക്കൂ.", "Play again": "വീണ്ടും കളിക്കുക", "Choose another game": "മറ്റൊരു കളി തിരഞ്ഞെടുക്കുക", "Which dua do we say: {a}?": "{a} ഏത് ദുആയാണ് ചൊല്ലുന്നത്?", "Surah {a}: what comes next?": "സൂറത്ത് {a}: അടുത്ത ആയത്ത് ഏത്?", "What is this letter called?": "ഈ അക്ഷരത്തിന്റെ പേരെന്താണ്?", "What does {a} mean?": "{a} എന്നതിന്റെ അർത്ഥം എന്താണ്?", "“{a}” Which lesson is this?": "“{a}” ഇത് ഏത് പാഠമാണ്?", "{a}’s stars": "{a}-യുടെ നക്ഷത്രങ്ങൾ", "stars": "നക്ഷത്രങ്ങൾ", "day streak": "ദിവസം തുടർച്ച", "surahs": "സൂറത്തുകൾ", "{a} more stars to “{b}”": "“{b}” നേടാൻ {a} നക്ഷത്രങ്ങൾ കൂടി", "You unlocked every badge!": "എല്ലാ ബാഡ്ജുകളും നേടി!", "Duas known: {a} of {b} · Letters: {c} of 28 · Names of Allah: {d} of 99": "അറിയാവുന്ന ദുആകൾ: {b}-ൽ {a} · അക്ഷരങ്ങൾ: 28-ൽ {c} · അല്ലാഹുവിന്റെ നാമങ്ങൾ: 99-ൽ {d}", "Parents’ area": "രക്ഷിതാക്കളുടെ ഭാഗം", "Children": "കുട്ടികൾ", "Active": "സജീവം", "Switch": "മാറ്റുക", "Add another child": "മറ്റൊരു കുട്ടിയെ ചേർക്കുക", "{a}’s age group": "{a}-യുടെ പ്രായ വിഭാഗം", "Remove {a}’s progress": "{a}-യുടെ പുരോഗതി നീക്കം ചെയ്യുക", "Tap again to remove {a}": "{a}-യെ നീക്കാൻ വീണ്ടും തൊടുക", "{a} · {b} stars · {c} surahs · {d}-day streak": "{a} · {b} നക്ഷത്രങ്ങൾ · {c} സൂറത്തുകൾ · {d} ദിവസം തുടർച്ച", "Credits:": "കടപ്പാട്:", "Everything is saved on this device and works without internet. Sit with your child for the Quran corner and listen to their recitation.": "എല്ലാം ഈ ഫോണിൽ തന്നെ സൂക്ഷിക്കുന്നു, ഇന്റർനെറ്റ് ഇല്ലാതെയും പ്രവർത്തിക്കും. ഖുർആൻ കോർണറിൽ കുട്ടിയോടൊപ്പം ഇരുന്ന് അവരുടെ ഓത്ത് കേൾക്കുക.", "App language": "ആപ്പിന്റെ ഭാഷ", "Little": "കുഞ്ഞുങ്ങൾ", "Junior": "ജൂനിയർ", "Senior": "സീനിയർ", "ages 3–5": "3–5 വയസ്സ്", "ages 6–8": "6–8 വയസ്സ്", "ages 9–12": "9–12 വയസ്സ്", "Fajr": "സുബ്ഹ്", "Dhuhr": "ളുഹ്ർ", "Asr": "അസ്ർ", "Maghrib": "മഗ്‌രിബ്", "Isha": "ഇശാഅ്", "Read Quran": "ഖുർആൻ ഓതി", "Helped someone": "ഒരാളെ സഹായിച്ചു", "Said salam": "സലാം പറഞ്ഞു", "First light": "ആദ്യ വെളിച്ചം", "Little lantern": "കുഞ്ഞു വിളക്ക്", "Crescent moon": "ചന്ദ്രക്കല", "Bright star": "തിളങ്ങുന്ന നക്ഷത്രം", "Quran garden": "ഖുർആൻ തോട്ടം", "Noor champion": "നൂർ ചാമ്പ്യൻ", "Welcome to Noor Kids": "നൂർ കിഡ്സിലേക്ക് സ്വാഗതം", "Who is learning today?": "ഇന്ന് ആരാണ് പഠിക്കുന്നത്?", "Parents: add each child with their age group. Duas and surahs are chosen to match.": "രക്ഷിതാക്കൾക്ക്: ഓരോ കുട്ടിയെയും പ്രായ വിഭാഗത്തോടൊപ്പം ചേർക്കുക. അതിനനുസരിച്ച് ദുആകളും സൂറത്തുകളും തിരഞ്ഞെടുക്കും.", "Child’s name": "കുട്ടിയുടെ പേര്", "Age group": "പ്രായ വിഭാഗം", "Start learning, bismillah": "ബിസ്മില്ലാഹ്, പഠനം തുടങ്ങാം", "Cancel": "റദ്ദാക്കുക", "Install": "ഇൻസ്റ്റാൾ", "Put Noor Kids on your phone": "നൂർ കിഡ്സ് ഫോണിൽ വെക്കുക", "Noor Kids is installed": "നൂർ കിഡ്സ് ഇൻസ്റ്റാൾ ചെയ്തു", "Install it once with internet. After that it opens from your home screen and works without internet, audio included.": "ഒരു തവണ ഇന്റർനെറ്റ് ഉള്ളപ്പോൾ ഇൻസ്റ്റാൾ ചെയ്യുക. പിന്നെ ഹോം സ്ക്രീനിൽ നിന്ന് തുറക്കാം, ഓഡിയോ ഉൾപ്പെടെ ഇന്റർനെറ്റ് ഇല്ലാതെ പ്രവർത്തിക്കും.", "You are using the installed app. It works without internet.": "ഇൻസ്റ്റാൾ ചെയ്ത ആപ്പാണ് ഉപയോഗിക്കുന്നത്. ഇന്റർനെറ്റ് ഇല്ലാതെയും പ്രവർത്തിക്കും.", "This is the offline file. It already works without internet.": "ഇത് ഓഫ്‌ലൈൻ ഫയലാണ്. ഇന്റർനെറ്റ് ഇല്ലാതെ തന്നെ പ്രവർത്തിക്കും.", "Installed and saved for offline use.": "ഇൻസ്റ്റാൾ ചെയ്തു, ഓഫ്‌ലൈനിനായി സൂക്ഷിച്ചു.", "Saved for offline use. Add it to your home screen to keep it.": "ഓഫ്‌ലൈനിനായി സൂക്ഷിച്ചു. നിലനിർത്താൻ ഹോം സ്ക്രീനിൽ ചേർക്കുക.", "Saving for offline… keep this page open for a moment.": "ഓഫ്‌ലൈനിനായി സൂക്ഷിക്കുന്നു… അൽപ്പനേരം ഈ പേജ് തുറന്നുവെക്കുക.", "Open the app from its own link to install it and use it offline.": "ഇൻസ്റ്റാൾ ചെയ്യാനും ഓഫ്‌ലൈനായി ഉപയോഗിക്കാനും ആപ്പിന്റെ സ്വന്തം ലിങ്കിൽ നിന്ന് തുറക്കുക.", "Install Noor Kids": "നൂർ കിഡ്സ് ഇൻസ്റ്റാൾ ചെയ്യുക", "iPhone or iPad": "ഐഫോൺ / ഐപാഡ്", "Android phone": "ആൻഡ്രോയ്ഡ് ഫോൺ", "Computer": "കമ്പ്യൂട്ടർ", "this device": "ഈ ഉപകരണം", "How to use": "എങ്ങനെ ഉപയോഗിക്കാം", "How to earn stars": "നക്ഷത്രങ്ങൾ എങ്ങനെ നേടാം", "Each reward counts once, so stars stay fair. Stars unlock badges in the Me tab.": "ഓരോ സമ്മാനവും ഒരു തവണ മാത്രം. നക്ഷത്രങ്ങൾ കൊണ്ട് ‘ഞാൻ’ ടാബിൽ ബാഡ്ജുകൾ നേടാം.", "For parents": "രക്ഷിതാക്കൾക്ക്", "Share Noor Kids": "നൂർ കിഡ്സ് പങ്കുവെക്കുക", "Share on WhatsApp": "വാട്സ്ആപ്പിൽ അയക്കുക", "Copy link": "ലിങ്ക് കോപ്പി ചെയ്യുക", "About": "ഞങ്ങളെക്കുറിച്ച്", "Add each child in Me → Parents’ area and choose their age group. Duas and surahs are picked to match.": "‘ഞാൻ → രക്ഷിതാക്കളുടെ ഭാഗം’ എന്നതിൽ ഓരോ കുട്ടിയെയും ചേർത്ത് പ്രായ വിഭാഗം തിരഞ്ഞെടുക്കുക. അതിനനുസരിച്ച് ദുആകളും സൂറത്തുകളും വരും.", "Progress is saved on this phone only. Each child has their own stars and streak.": "പുരോഗതി ഈ ഫോണിൽ മാത്രമാണ് സൂക്ഷിക്കുന്നത്. ഓരോ കുട്ടിക്കും സ്വന്തം നക്ഷത്രങ്ങളും തുടർച്ചയും.", "Sit with your child for the Quran corner and listen to their recitation. The audio is for learning, not a replacement for a teacher.": "ഖുർആൻ കോർണറിൽ കുട്ടിയോടൊപ്പം ഇരുന്ന് ഓത്ത് കേൾക്കുക. ഓഡിയോ പഠിക്കാനുള്ളതാണ്, ഉസ്താദിന് പകരമല്ല.", "If sound doesn’t play on iPhone, turn off the silent switch and turn the volume up.": "ഐഫോണിൽ ശബ്ദം വരുന്നില്ലെങ്കിൽ സൈലന്റ് സ്വിച്ച് ഓഫ് ചെയ്ത് ശബ്ദം കൂട്ടുക.", "Every dua and lesson shows its source. Content checked by your teacher is best before sharing widely.": "ഓരോ ദുആയും പാഠവും അതിന്റെ ഉറവിടം കാണിക്കുന്നു. വ്യാപകമായി പങ്കുവെക്കുന്നതിന് മുമ്പ് ഉസ്താദിനെ കാണിക്കുന്നത് നല്ലതാണ്.", "Lovely dua!": "നല്ല ദുആ!", "You know it by heart!": "മനഃപാഠമാണ്!", "Mission complete!": "ദൗത്യം പൂർത്തിയായി!", "Good deed!": "നല്ല കാര്യം!", "Keep reading!": "ഓത്ത് തുടരൂ!", "Surah memorised!": "സൂറത്ത് മനഃപാഠമായി!", "Morning adhkar complete!": "രാവിലത്തെ അദ്കാർ പൂർത്തിയായി!", "Evening adhkar complete!": "വൈകുന്നേരത്തെ അദ്കാർ പൂർത്തിയായി!", "After salah adhkar complete!": "നമസ്കാര ശേഷമുള്ള അദ്കാർ പൂർത്തിയായി!", "+{a} stars! {b}": "+{a} നക്ഷത്രം! {b}", "+1 star! {b}": "+1 നക്ഷത്രം! {b}", "Link copied": "ലിങ്ക് കോപ്പി ചെയ്തു", "Copy the link above": "മുകളിലെ ലിങ്ക് കോപ്പി ചെയ്യുക", "Removed": "നീക്കം ചെയ്തു", "Bismillah, {a}! Let’s begin.": "ബിസ്മില്ലാഹ്, {a}! നമുക്ക് തുടങ്ങാം.", "Sound is blocked here. Open the app in its own tab.": "ഇവിടെ ശബ്ദം തടഞ്ഞിരിക്കുന്നു. ആപ്പ് സ്വന്തം ടാബിൽ തുറക്കുക.", "Could not play. Try Chrome or Safari.": "പ്ലേ ചെയ്യാനായില്ല. ക്രോമിലോ സഫാരിയിലോ ശ്രമിക്കുക.", "Could not play this audio here.": "ഈ ഓഡിയോ ഇവിടെ പ്ലേ ചെയ്യാനായില്ല.", "Tap again to play": "പ്ലേ ചെയ്യാൻ വീണ്ടും തൊടുക", "Noor Kids is installed!": "നൂർ കിഡ്സ് ഇൻസ്റ്റാൾ ചെയ്തു!", "Let’s earn some stars": "നമുക്ക് നക്ഷത്രങ്ങൾ നേടാം", "Recitation: Sa‘ad Al-Ghamdi": "പാരായണം: സഅദ് അൽ-ഗാമിദി", "Recitation: Mishary Rashid Alafasy": "പാരായണം: മിശാരി റാശിദ് അൽ-അഫാസി", "Audio: Hisn al-Muslim recording, hisnmuslim.com": "ഓഡിയോ: ഹിസ്നുൽ മുസ്‌ലിം റെക്കോർഡിംഗ്, hisnmuslim.com", "Audio: Hisn al-Muslim audio": "ഓഡിയോ: ഹിസ്നുൽ മുസ്‌ലിം ഓഡിയോ", "Starts from “wa qul” (and say:), part of Quran 20:114.": "“വ ഖുൽ” (നീ പറയുക) മുതൽ, ഖുർആൻ 20:114-ന്റെ ഭാഗം.", "Starts from “wa qul” (and say:), part of Quran 17:24.": "“വ ഖുൽ” (നീ പറയുക) മുതൽ, ഖുർആൻ 17:24-ന്റെ ഭാഗം.", "Part of Quran 2:201.": "ഖുർആൻ 2:201-ന്റെ ഭാഗം.", "Says each phrase once. Count the rest yourself.": "ഓരോ വാക്യവും ഒരു തവണ കേൾക്കാം. ബാക്കി സ്വയം എണ്ണുക.", "Plays Al-Ikhlas, Al-Falaq and An-Nas.": "അൽ-ഇഖ്‌ലാസ്, അൽ-ഫലഖ്, അന്നാസ് എന്നിവ കേൾക്കാം.", "Includes the Prophet’s ﷺ teaching about saying Bismillah, and what to say if you forget.": "ബിസ്മില്ലാഹ് പറയുന്നതിനെക്കുറിച്ചും മറന്നാൽ എന്ത് പറയണമെന്നതിനെക്കുറിച്ചുമുള്ള നബി ﷺ യുടെ പാഠം ഉൾപ്പെടുന്നു.", "Alhamdulillah, then Yarhamukallah, then the reply: Yahdikumullahu wa yuslihu balakum.": "അൽഹംദുലില്ലാഹ്, പിന്നെ യർഹമുകല്ലാഹ്, പിന്നെ മറുപടി: യഹ്ദീകുമുല്ലാഹു വ യുസ്‌ലിഹു ബാലകും.", "Bukhari & Muslim": "ബുഖാരി, മുസ്‌ലിം", "Bukhari": "ബുഖാരി", "Muslim": "മുസ്‌ലിം", "Abu Dawud & Tirmidhi": "അബൂദാവൂദ്, തിർമിദി", "Abu Dawud": "അബൂദാവൂദ്", "Tirmidhi": "തിർമിദി", "Nasa’i": "നസാഈ", "Assalamu alaikum! Noor Kids helps children learn daily duas, adhkar, short surahs and the 99 Names of Allah. It works offline: ": "അസ്സലാമു അലൈക്കും! ദിവസേനയുള്ള ദുആകൾ, അദ്കാർ, ചെറിയ സൂറത്തുകൾ, അല്ലാഹുവിന്റെ 99 നാമങ്ങൾ എന്നിവ പഠിക്കാൻ നൂർ കിഡ്സ് കുട്ടികളെ സഹായിക്കുന്നു. ഇന്റർനെറ്റ് ഇല്ലാതെയും പ്രവർത്തിക്കും: ", "Dua audio: Hisn al-Muslim recordings (hisnmuslim.com and other Hisn al-Muslim audio). Hisn al-Muslim by Shaykh Sa‘id bin ‘Ali bin Wahf al-Qahtani.": "ദുആ ഓഡിയോ: ഹിസ്നുൽ മുസ്‌ലിം റെക്കോർഡിംഗുകൾ (hisnmuslim.com, മറ്റ് ഹിസ്നുൽ മുസ്‌ലിം ഓഡിയോകൾ). ഹിസ്നുൽ മുസ്‌ലിം രചന: ശൈഖ് സഈദ് ബിൻ അലി ബിൻ വഹ്ഫ് അൽ-ഖഹ്താനി.", "Quran recitation: Sa‘ad Al-Ghamdi and Mishary Rashid Alafasy.": "ഖുർആൻ പാരായണം: സഅദ് അൽ-ഗാമിദി, മിശാരി റാശിദ് അൽ-അഫാസി.", "Dua audio from the Hisn al-Muslim recordings at hisnmuslim.com. Other dua and adhkar audio from Hisn al-Muslim audio recordings. Quran recitation by Mishary Rashid Alafasy (2:201, 2:255, 17:24, 20:114, via VerseByVerseQuran.com) and Sa‘ad Al-Ghamdi (all 9 surahs and the 3 Quls). Hisn al-Muslim by Shaykh Sa‘id bin ‘Ali bin Wahf al-Qahtani.": "ദുആ ഓഡിയോ hisnmuslim.com-ലെ ഹിസ്നുൽ മുസ്‌ലിം റെക്കോർഡിംഗുകളിൽ നിന്നും മറ്റ് ഹിസ്നുൽ മുസ്‌ലിം ഓഡിയോകളിൽ നിന്നും. ഖുർആൻ പാരായണം: മിശാരി റാശിദ് അൽ-അഫാസി (2:201, 2:255, 17:24, 20:114, VerseByVerseQuran.com വഴി), സഅദ് അൽ-ഗാമിദി (9 സൂറത്തുകളും 3 ഖുൽ സൂറത്തുകളും). ഹിസ്നുൽ മുസ്‌ലിം രചന: ശൈഖ് സഈദ് ബിൻ അലി ബിൻ വഹ്ഫ് അൽ-ഖഹ്താനി.", "{a} stars": "{a} നക്ഷത്രങ്ങൾ", "Assalamu alaikum, {a}!": "അസ്സലാമു അലൈക്കും, {a}!", "Assalamu alaikum!": "അസ്സലാമു അലൈക്കും!"};
+const ML_DUAS={"eat": ["ഭക്ഷണത്തിന് മുമ്പ്", "തുടക്കത്തിൽ മറന്നാൽ, ഓർമ്മ വരുമ്പോൾ “ബിസ്മില്ലാഹി അവ്വലഹു വ ആഖിറഹു” എന്ന് പറയുക."], "ate": ["ഭക്ഷണം കഴിച്ച ശേഷം", "ആദ്യം അല്ലാഹുവിന് നന്ദി പറയുക, പിന്നെ ഭക്ഷണം ഉണ്ടാക്കിയവർക്കും!"], "sleep": ["ഉറങ്ങുന്നതിന് മുമ്പ്", "നബി ﷺ ചെയ്തതുപോലെ വലതുവശം ചരിഞ്ഞ് കിടക്കുക."], "wake": ["ഉറക്കമുണരുമ്പോൾ", "എല്ലാ ദിവസവും രാവിലെ ആദ്യം പറയുന്നത് ഇതാകട്ടെ."], "out": ["വീട്ടിൽ നിന്ന് ഇറങ്ങുമ്പോൾ", "സ്കൂളിൽ പോകുമ്പോൾ വാതിൽക്കൽ വെച്ച് പറയുക."], "wc": ["ശുചിമുറിയിൽ കയറുമ്പോൾ", "കയറുന്നതിന് മുമ്പ് പറയുക, ഇടതുകാൽ വെച്ച് കയറുക."], "wcout": ["ശുചിമുറിയിൽ നിന്ന് ഇറങ്ങുമ്പോൾ", "വലതുകാൽ വെച്ച് പുറത്തിറങ്ങുക."], "learn": ["കൂടുതൽ അറിവിനായി", "ഹോംവർക്കിനും പരീക്ഷയ്ക്കും മുമ്പ് ചൊല്ലാൻ നല്ല ദുആ."], "parents": ["എന്റെ മാതാപിതാക്കൾക്കായി", "എല്ലാ രാത്രിയും ഉമ്മയ്ക്കും ഉപ്പയ്ക്കും വേണ്ടി ചൊല്ലുക."], "good": ["ഇരുലോകത്തും നന്മയ്ക്കായി", "നബി ﷺ ഈ ദുആ ധാരാളമായി ചൊല്ലാറുണ്ടായിരുന്നു."], "sneeze": ["തുമ്മിയ ശേഷം", "കേൾക്കുന്നവർ “യർഹമുകല്ലാഹ്” (അല്ലാഹു നിനക്ക് കരുണ ചെയ്യട്ടെ) എന്ന് പറയണം."], "masjid": ["പള്ളിയിൽ കയറുമ്പോൾ", "വലതുകാൽ വെച്ച് കയറുക."], "fatimah": ["ഉറങ്ങുന്നതിന് മുമ്പ്: ഫാത്വിമ (റ) യുടെ തസ്ബീഹ്", "വലതു കൈവിരലുകളിൽ എണ്ണുക."], "clothes": ["വസ്ത്രം ധരിക്കുമ്പോൾ", "വലതു കൈ ആദ്യം ഇടുക."]},ML_LESSONS={"salam": ["സലാം പ്രചരിപ്പിക്കുക", "നമ്മുടെ ഇടയിൽ സലാം പ്രചരിപ്പിക്കാൻ നബി ﷺ പറഞ്ഞു. അത് ഹൃദയങ്ങളിൽ സ്നേഹം വളർത്തും.", "ഇന്ന് 5 പേരോട് “അസ്സലാമു അലൈക്കും” പറയുക."], "smile": ["പുഞ്ചിരി ഒരു ദാനമാണ്", "സഹോദരനോടോ സഹോദരിയോടോ പുഞ്ചിരിക്കുന്നത് സ്വദഖയാണ് (ദാനം പോലെയുള്ള നന്മ). അതിന് പണം വേണ്ട, മറ്റുള്ളവർക്ക് സന്തോഷവും നൽകും!", "രാവിലെ ഭക്ഷണ സമയത്ത് കാണുന്ന എല്ലാവരോടും പുഞ്ചിരിക്കുക."], "animals": ["മൃഗങ്ങളോട് കരുണ കാണിക്കുക", "ദാഹിച്ചു വലഞ്ഞ ഒരു നായയ്ക്ക് ഒരാൾ വെള്ളം കൊടുത്തു. ആ കാരുണ്യം കാരണം അല്ലാഹു അയാൾക്ക് പൊറുത്തുകൊടുത്തു.", "പക്ഷികൾക്ക് വെള്ളം വെക്കുകയോ ഒരു വളർത്തുമൃഗത്തിന് ഭക്ഷണം കൊടുക്കാൻ സഹായിക്കുകയോ ചെയ്യുക."], "clean": ["വൃത്തി ഈമാനിന്റെ ഭാഗമാണ്", "വൃത്തി ഈമാനിന്റെ പകുതിയാണെന്ന് നബി ﷺ പറഞ്ഞു. ശുദ്ധിയുള്ളവരെ അല്ലാഹു ഇഷ്ടപ്പെടുന്നു.", "ആരും പറയാതെ തന്നെ നിന്റെ മുറി വൃത്തിയാക്കുക."], "parents": ["മാതാപിതാക്കളോട് സൗമ്യമായി പെരുമാറുക", "മാതാപിതാക്കളോട് “ഛെ” എന്ന് പോലും പറയരുതെന്നും അവരോട് മാന്യമായി സംസാരിക്കണമെന്നും അല്ലാഹു ഖുർആനിൽ പറയുന്നു.", "ഇന്ന് ഉമ്മയെയോ ഉപ്പയെയോ ഒരു ജോലിയിൽ സഹായിക്കുക."], "truth": ["എപ്പോഴും സത്യം പറയുക", "സത്യസന്ധത നന്മയിലേക്കും നന്മ ജന്നത്തിലേക്കും നയിക്കുന്നു.", "പ്രയാസമുള്ളപ്പോഴും ഇന്ന് മുഴുവൻ സത്യസന്ധനായിരിക്കുക."], "right": ["വലതു കൈകൊണ്ട് കഴിക്കുക", "നബി ﷺ ഒരു കുട്ടിയെ പഠിപ്പിച്ചു: ബിസ്മില്ലാഹ് പറയുക, വലതു കൈകൊണ്ട് കഴിക്കുക, നിന്റെ മുന്നിലുള്ളതിൽ നിന്ന് കഴിക്കുക.", "ഇന്ന് രാത്രി ഭക്ഷണത്തിന് ഈ മൂന്നും ഓർക്കുക."], "waste": ["പാഴാക്കരുത്", "അല്ലാഹു പറയുന്നു: തിന്നുകയും കുടിക്കുകയും ചെയ്യുക, പക്ഷേ പാഴാക്കരുത്. പാഴാക്കുന്നവരെ അവൻ ഇഷ്ടപ്പെടുന്നില്ല.", "പ്ലേറ്റിലുള്ളത് മുഴുവൻ കഴിക്കുക, ആവശ്യമില്ലാത്ത ലൈറ്റുകൾ ഓഫ് ചെയ്യുക."], "help": ["സഹായിക്കുന്നവരെ അല്ലാഹു സഹായിക്കും", "ഒരാൾ മറ്റുള്ളവരെ സഹായിക്കുന്ന കാലത്തോളം അല്ലാഹു അയാളെ സഹായിക്കും.", "ഒരു കൂട്ടുകാരനെയോ സഹോദരനെയോ സഹോദരിയെയോ എന്തെങ്കിലും കാര്യത്തിൽ സഹായിക്കുക."], "thanks": ["നന്ദി പറയുക", "ജനങ്ങളോട് നന്ദി കാണിക്കാത്തവൻ അല്ലാഹുവിനോടും നന്ദി കാണിച്ചിട്ടില്ല.", "3 പേരോട് “ജസാകല്ലാഹു ഖൈറൻ” പറയുക."], "anger": ["ശാന്തനായിരിക്കുക", "ഒരാൾ നബി ﷺ യോട് ഉപദേശം ചോദിച്ചു. “ദേഷ്യപ്പെടരുത്” എന്ന് അവിടുന്ന് വീണ്ടും വീണ്ടും പറഞ്ഞു.", "ദേഷ്യം വന്നാൽ “അഊദു ബില്ലാഹി മിനശ്ശൈത്വാനിർറജീം” പറഞ്ഞ് ഇരിക്കുക."], "tree": ["നല്ലത് നട്ടുവളർത്തുക", "ഒരു മുസ്‌ലിം ഒരു മരം നട്ടു, അതിൽ നിന്ന് ഒരു പക്ഷിയോ മനുഷ്യനോ മൃഗമോ കഴിച്ചാൽ അത് അയാൾക്ക് ദാനമായി കണക്കാക്കും.", "ഒരു ചെടിക്ക് വെള്ളമൊഴിക്കുകയോ ഒരു വിത്ത് നടുകയോ ചെയ്യുക."], "pillars": ["ഇസ്‌ലാമിന്റെ 5 സ്തംഭങ്ങൾ", "ഇസ്‌ലാം അഞ്ച് കാര്യങ്ങളിൽ പടുത്തുയർത്തിയതാണ്: ശഹാദത്ത്, നമസ്കാരം, സകാത്ത്, റമദാനിലെ നോമ്പ്, ഹജ്ജ്.", "അഞ്ച് സ്തംഭങ്ങളും വീട്ടിലുള്ള ഒരാളോട് പറയുക."]},ML_SURAHS={"fatiha": ["തുറക്കുന്നത്", "എല്ലാ നമസ്കാരത്തിലെയും എല്ലാ റക്അത്തിലും നാം ഇത് ഓതുന്നു. ഇത് അല്ലാഹുവിനോടുള്ള ഒരു സംഭാഷണമാണ്: നാം അവനെ സ്തുതിക്കുകയും നേർവഴി കാണിക്കാൻ ചോദിക്കുകയും ചെയ്യുന്നു."], "ikhlas": ["ആത്മാർത്ഥത", "അല്ലാഹു ഏകനാണ്, അവനെപ്പോലെ ഒന്നുമില്ല. ഈ സൂറത്ത് ഖുർആനിന്റെ മൂന്നിലൊന്നിന് തുല്യമാണെന്ന് നബി ﷺ പറഞ്ഞു."], "falaq": ["പ്രഭാതം", "എല്ലാ ദോഷങ്ങളിൽ നിന്നും നമ്മെ കാക്കാൻ നാം അല്ലാഹുവിനോട് ചോദിക്കുന്നു. രാവിലെയും വൈകുന്നേരവും ഉറങ്ങുന്നതിന് മുമ്പും ഓതുക."], "nas": ["മനുഷ്യർ", "തെറ്റ് ചെയ്യാൻ പ്രേരിപ്പിക്കുന്ന ദുർമന്ത്രണങ്ങളിൽ നിന്ന് അല്ലാഹു നമ്മെ കാക്കുന്നു. മോശം ചിന്ത വരുമ്പോൾ അല്ലാഹുവിനെ ഓർക്കുക."], "kawthar": ["ധാരാളം നന്മ", "ഏറ്റവും ചെറിയ സൂറത്ത്! അല്ലാഹു നബി ﷺ ക്ക് ധാരാളം നന്മ നൽകി, അതിനാൽ നാം നമസ്കരിച്ച് അല്ലാഹുവിന് നന്ദി കാണിക്കുന്നു."], "asr": ["കാലം", "സമയം വിലപ്പെട്ടതാണ്! വിശ്വസിക്കുകയും നന്മ ചെയ്യുകയും സത്യവും ക്ഷമയും പരസ്പരം ഉപദേശിക്കുകയും ചെയ്യുന്നവരാണ് വിജയികൾ."], "nasr": ["സഹായം", "നല്ലത് സംഭവിക്കുമ്പോൾ നാം സുബ്ഹാനല്ലാഹ് പറയുന്നു, അല്ലാഹുവിന് നന്ദി പറയുന്നു, പൊറുക്കാൻ ചോദിക്കുന്നു."], "kafirun": ["സത്യനിഷേധികൾ", "നാം അല്ലാഹുവിനെ മാത്രം ആരാധിക്കുന്നു. എല്ലാവരോടും നീതി കാണിച്ചുകൊണ്ട് നമ്മുടെ ദീനിൽ ഉറച്ചുനിൽക്കുന്നു."], "quraysh": ["ഖുറൈശ്", "അല്ലാഹു നമുക്ക് ഭക്ഷണം തരുന്നു, നമ്മെ സുരക്ഷിതരാക്കുന്നു. അതിനാൽ നാം അവനെ ആരാധിച്ച് നന്ദി കാണിക്കുന്നു."]},ML_ADHKAR={"mulk": "ദിവസം / വൈകുന്നേരം തുടങ്ങുമ്പോൾ", "bika": "അല്ലാഹുവേ, നിന്നെക്കൊണ്ട്", "kursi": "ആയത്തുൽ കുർസിയ്യ്", "quls": "കാവലിന്റെ 3 സൂറത്തുകൾ", "bism": "ദോഷങ്ങളിൽ നിന്നുള്ള കാവൽ", "radi": "അല്ലാഹുവിൽ ഞാൻ തൃപ്തനാണ്", "kalimat": "വൈകുന്നേരത്തെ കാവൽ", "hasbi": "അല്ലാഹു എനിക്ക് മതി", "tahlil": "ലാ ഇലാഹ ഇല്ലല്ലാഹ്", "sayyid": "സയ്യിദുൽ ഇസ്തിഗ്ഫാർ: പൊറുക്കലിനെ തേടാനുള്ള ഏറ്റവും നല്ല വഴി", "subhan": "സുബ്ഹാനല്ലാഹി വ ബിഹംദിഹി", "astg": "പാപമോചനം തേടുക", "salam": "അല്ലാഹു സമാധാനമാണ്", "s33": "സുബ്ഹാനല്ലാഹ്", "h33": "അൽഹംദുലില്ലാഹ്", "a33": "അല്ലാഹു അക്ബർ", "tahlil_s": "100 പൂർത്തിയാക്കുക"};
+const STEPS_ML={"ios": ["ലിങ്ക് <b>സഫാരി</b>യിൽ തുറക്കുക (വാട്സ്ആപ്പിനോ ഇൻസ്റ്റാഗ്രാമിനോ ഉള്ളിലല്ല).", "<b>ഷെയർ</b> ബട്ടൺ തൊടുക: മുകളിലേക്ക് അമ്പുള്ള ചതുരം.", "താഴേക്ക് നീക്കി <b>Add to Home Screen</b> തൊടുക, പിന്നെ <b>Add</b>.", "ഹോം സ്ക്രീനിലെ പുതിയ ഐക്കണിൽ നിന്ന് നൂർ കിഡ്സ് തുറക്കുക."], "android": ["ലിങ്ക് <b>ക്രോമിൽ</b> തുറക്കുക. വാട്സ്ആപ്പിൽ ആണെങ്കിൽ ⋮ തൊട്ട് <b>Open in Chrome</b>.", "ഈ പേജിലെ <b>ഇൻസ്റ്റാൾ</b> ബട്ടൺ തൊടുക, അല്ലെങ്കിൽ ⋮ തൊട്ട് <b>Install app</b> / <b>Add to Home screen</b>.", "ഉറപ്പിക്കാൻ <b>Install</b> തൊടുക.", "ഹോം സ്ക്രീനിലെ പുതിയ ഐക്കണിൽ നിന്ന് നൂർ കിഡ്സ് തുറക്കുക."], "pc": ["ലിങ്ക് <b>ക്രോമിലോ</b> <b>എഡ്ജിലോ</b> തുറക്കുക.", "അഡ്രസ് ബാറിന്റെ വലത്തേ അറ്റത്തുള്ള ഇൻസ്റ്റാൾ ഐക്കൺ ക്ലിക്ക് ചെയ്യുക, അല്ലെങ്കിൽ ⋮ ശേഷം <b>Install Noor Kids</b>.", "നൂർ കിഡ്സ് സ്വന്തം വിൻഡോയിൽ തുറക്കും, നിങ്ങളുടെ ആപ്പുകളിൽ കാണാം."]},USE_ML=["ഇന്നത്തെ ദുആ, രാവിലത്തെയോ വൈകുന്നേരത്തെയോ അദ്കാർ, ഇന്നത്തെ അല്ലാഹുവിന്റെ നാമം, നന്മകൾ, ദൗത്യമുള്ള ഒരു ചെറിയ പാഠം.", "‘കേൾക്കുക’, ‘3 തവണ’ ബട്ടണുകളുള്ള ദുആ പുസ്തകം, എണ്ണാനുള്ള ബട്ടണുകളോടെ രാവിലെയും വൈകുന്നേരവും നമസ്കാര ശേഷവുമുള്ള അദ്കാർ.", "കേൾക്കാനും ആയത്ത് ആയത്തായി ഓതാനും ഒമ്പത് ചെറിയ സൂറത്തുകൾ, അറബി അക്ഷരങ്ങൾക്ക് അലിഫ് ബാ.", "നല്ല സ്വഭാവത്തെക്കുറിച്ചുള്ള ചെറിയ പാഠങ്ങൾ, ഇംഗ്ലീഷിലും മലയാളത്തിലും അല്ലാഹുവിന്റെ 99 നാമങ്ങൾ.", "ക്വിസ് കളികൾ: ദുആ, അടുത്ത ആയത്ത്, അക്ഷരങ്ങൾ, നല്ല സ്വഭാവം, അല്ലാഹുവിന്റെ നാമങ്ങൾ.", "നക്ഷത്രങ്ങൾ, തുടർച്ച, ബാഡ്ജുകൾ; കുട്ടികളെ ചേർക്കാനും പ്രായ വിഭാഗം മാറ്റാനും രക്ഷിതാക്കളുടെ ഭാഗം."],REWARDS_ML=["ഇന്നത്തെ ദുആ ചൊല്ലുക", "ഒരു ദുആ മനഃപാഠമാക്കുക", "ഓരോ നന്മയും", "ഒരു ദൗത്യം പൂർത്തിയാക്കുക", "ഇന്നത്തെ അല്ലാഹുവിന്റെ നാമം", "ഒരു ആയത്ത് ഓതുക", "ഒരു സൂറത്ത് മനഃപാഠമാക്കുക", "ഒരു അക്ഷരമോ നാമമോ പഠിക്കുക", "ഒരു സെറ്റ് അദ്കാർ പൂർത്തിയാക്കുക", "ശരിയായ ക്വിസ് ഉത്തരം (ദിവസം 15 വരെ)"],SRCML={"Bukhari & Muslim": "ബുഖാരി, മുസ്‌ലിം", "Bukhari": "ബുഖാരി", "Muslim": "മുസ്‌ലിം", "Abu Dawud & Tirmidhi": "അബൂദാവൂദ്, തിർമിദി", "Abu Dawud": "അബൂദാവൂദ്", "Tirmidhi": "തിർമിദി", "Nasa’i": "നസാഈ", "Quran": "ഖുർആൻ"};
+const t=(s,v)=>{let r=(LANG==='ml'&&MLUI[s])||s;if(v)r=r.replace(/\{(\w)\}/g,(m,k)=>v[k]);return r};
+const srcML=s=>{if(LANG!=='ml'||!s)return s;for(const k of Object.keys(SRCML))s=s.split(k).join(SRCML[k]);return s};
+const PAT=Object.keys(MLUI).filter(k=>k.includes('{')).map(k=>{const keys=[...k.matchAll(/\{(\w)\}/g)].map(m=>m[1]);const re=new RegExp('^'+k.replace(/[.*+?^$()|[\]\\]/g,'\\$&').replace(/\\?\{\w\\?\}/g,'(.+?)')+'$');return [re,keys,MLUI[k]]});
+function trStr(s){if(LANG!=='ml')return s;const k=s.trim();if(!k)return s;if(MLUI[k])return s.replace(k,MLUI[k]);for(const [re,keys,tpl] of PAT){const m=k.match(re);if(m){const v={};keys.forEach((x,i)=>v[x]=m[i+1]);return s.replace(k,tpl.replace(/\{(\w)\}/g,(a,b)=>v[b]))}}return s}
+function trDOM(root){if(LANG!=='ml'||!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const ns=[];let x;while(x=w.nextNode())ns.push(x);for(const n of ns){const p=n.parentElement;if(!p||p.closest('.ar,.tr,.qm,.names small,.keep'))continue;const r=trStr(n.nodeValue);if(r!==n.nodeValue)n.nodeValue=r}}
+
 const APP_URL='https://barkathlabs-web.github.io/Noor-Kids/';
 const UA=navigator.userAgent||'';
 const isIOS=/iPhone|iPad|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -296,7 +345,7 @@ const HISN=['clothes','wc','wcout','ate','eat','sneeze'];
 const SEQ={quls:['s_ikhlas','s_falaq','s_nas']};
 const CREDIT={s_fatiha:'Recitation: Sa‘ad Al-Ghamdi',s_asr:'Recitation: Sa‘ad Al-Ghamdi',s_quraysh:'Recitation: Sa‘ad Al-Ghamdi',s_kawthar:'Recitation: Sa‘ad Al-Ghamdi',s_kafirun:'Recitation: Sa‘ad Al-Ghamdi',s_nasr:'Recitation: Sa‘ad Al-Ghamdi',learn:'Recitation: Mishary Rashid Alafasy',parents:'Recitation: Mishary Rashid Alafasy',quls:'Recitation: Sa‘ad Al-Ghamdi',good:'Recitation: Mishary Rashid Alafasy',kursi:'Recitation: Mishary Rashid Alafasy',s_ikhlas:'Recitation: Sa‘ad Al-Ghamdi',s_falaq:'Recitation: Sa‘ad Al-Ghamdi',s_nas:'Recitation: Sa‘ad Al-Ghamdi'};
 const audBtns=(id,note)=>(AUD[id]||SEQ[id])?`<div class="aud"><button data-act="play" data-id="${id}" data-n="1" class="${playing===id+'1'?'on':''}">${playing===id+'1'?'■ Stop':'▶ Listen'}</button><button data-act="play" data-id="${id}" data-n="3" class="${playing===id+'3'?'on':''}" style="${playing===id+'3'?'':'background:var(--sky)'}">${playing===id+'3'?'■ Stop':'↻ Repeat 3×'}</button></div>
-    <p class="note" style="text-align:center;margin:6px 0 0">${note?esc(note)+' ':''}${esc(CREDIT[id]||(HISN.includes(id)?'Audio: Hisn al-Muslim recording, hisnmuslim.com':'Audio: Hisn al-Muslim audio'))}</p>`:'';
+    <p class="note" style="text-align:center;margin:6px 0 0">${note?esc(t(note))+' ':''}${esc(t(CREDIT[id]||(HISN.includes(id)?'Audio: Hisn al-Muslim recording, hisnmuslim.com':'Audio: Hisn al-Muslim audio')))}</p>`:'';
 const AUDNOTE_X={learn:'Starts from “wa qul” (and say:), part of Quran 20:114.',parents:'Starts from “wa qul” (and say:), part of Quran 17:24.',good:'Part of Quran 2:201.',fatimah:'Says each phrase once. Count the rest yourself.',sleep:'',quls:'Plays Al-Ikhlas, Al-Falaq and An-Nas.'};
 const AUDNOTE={"eat": "Includes the Prophet’s ﷺ teaching about saying Bismillah, and what to say if you forget.", "sneeze": "Alhamdulillah, then Yarhamukallah, then the reply: Yahdikumullahu wa yuslihu balakum."};
 const player=new Audio();player.preload='auto';player.setAttribute('playsinline','');
@@ -388,17 +437,17 @@ function adhkarView(s){
   return `<button class="back" data-open="">← My dua book</button>
    <div class="card" style="background:${P?'var(--mint)':M?'#ffc83d':'var(--sky)'};color:${M?'#2a1f5c':'#fff'};border:0">
     <h2 style="font-size:30px">${P?'After salah adhkar':M?'Morning adhkar':'Evening adhkar'}</h2>
-    <p style="margin:4px 0 0">${P?'Say them after each fard prayer, in this order.':M?'Say them after Fajr, before the sun gets high.':'Say them after Asr, before or after Maghrib.'} ${done} of ${list.length} done. Finish all for +5 stars.</p>
+    <p style="margin:4px 0 0"><span>${P?'Say them after each fard prayer, in this order.':M?'Say them after Fajr, before the sun gets high.':'Say them after Asr, before or after Maghrib.'}</span> <span>${done} of ${list.length} done. Finish all for +5 stars.</span></p>
     <div class="bar" style="background:#ffffff55"><i style="width:${Math.round(done/list.length*100)}%;background:${M?'#ff6b4f':'#ffc83d'}"></i></div></div>`+
    list.map(a=>{const c=got[a.id]||0,need=adhNeed(a),ok=c>=need;
-    return `<div class="card"><span class="tag">${need>1?need+' times':'Once'}</span>
+    return `<div class="card"><span class="tag">${need>1?need+' '+t('times'):t('Once')}</span>
      <h3 style="font-size:22px;margin:10px 0 0">${esc(a.t)}</h3>
      <p class="ar" style="font-size:${a.ar&&a.ar.length>120?'24':'28'}px;text-align:center;margin:8px 0 4px">${a.ar||(M?a.arM:a.arE)}</p>
      <p class="tr">${esc(a.tr||(M?a.trM:a.trE))}</p>
-     <p class="mean" style="font-size:17px">${esc(a.en||(M?a.enM:a.enE))}</p>
+     <p class="mean qm" style="font-size:17px">${esc(a.en||(M?a.enM:a.enE))}</p>
      <p class="src">${esc(a.src)}</p>
      ${audBtns(a.id,AUDNOTE_X[a.id])}
-     <button class="go ${ok?'done':''}" data-act="dhikr" data-s="${s}" data-id="${a.id}">${ok?'Done ✓':need>1?`Tap after each one · ${c} / ${need}`:'I said it'}</button></div>`}).join('');
+     <button class="go ${ok?'done':''}" data-act="dhikr" data-s="${s}" data-id="${a.id}">${ok?t('Done ✓'):need>1?`${t('Tap after each one')} · ${c} / ${need}`:t('I said it')}</button></div>`}).join('');
 }
 function adhkarCard(){
   const s=hourNow<14?'m':'e',list=adhSet(s),got=adhGot(s),done=list.filter(a=>(got[a.id]||0)>=adhNeed(a)).length,M=s==='m';
@@ -517,9 +566,9 @@ const todayLesson=LESSONS[dayNo%LESSONS.length];
 function earn(n,msg,quiet){
   const k=K();k.stars+=n;
   if(!k.days.includes(today))k.days.push(today);
-  save();if(!quiet)toast('+'+n+' star'+(n>1?'s':'')+'! '+msg);
+  save();if(!quiet)toast(n>1?t('+{a} stars! {b}',{a:n,b:t(msg)}):t('+1 star! {b}',{b:t(msg)}));
 }
-function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),1800)}
+function toast(m){const t=document.getElementById('toast');t.textContent=trStr(m);t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),1800)}
 function streak(k){
   const set=new Set(k.days);let n=0;const d=new Date(now.getFullYear(),now.getMonth(),now.getDate());
   if(!set.has(dk(d)))d.setDate(d.getDate()-1);
@@ -527,6 +576,13 @@ function streak(k){
   return n;
 }
 
+if(LANG==='ml'){
+  DUAS.forEach(d=>{const m=ML_DUAS[d.id];if(m){d.t=m[0];d.tip=m[1]}d.src=srcML(d.src)});
+  LESSONS.forEach(l=>{const m=ML_LESSONS[l.id];if(m){l.t=m[0];l.x=m[1];l.job=m[2]}l.src=srcML(l.src)});
+  SURAHS.forEach(x=>{const m=ML_SURAHS[x.id];if(m){x.m=m[0];x.lesson=m[1]}});
+  ADHKAR.forEach(a=>{if(ML_ADHKAR[a.id])a.t=ML_ADHKAR[a.id];a.src=srcML(a.src)});
+  LEVELS.forEach(l=>{l[1]=t(l[1]);l[2]=t(l[2])});DEEDS.forEach(x=>{x[1]=t(x[1])});BADGES.forEach(b=>{b[1]=t(b[1])});
+}
 const TABS=[
  ['today','Today','<path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/>'],
  ['duas','Duas','<path d="M7 20c-2-2-3-5-3-8l3-6 2 1-1 4 4-6 2 1-2 5 4-3 1 2-5 6v4z" fill="currentColor"/>'],
@@ -543,7 +599,7 @@ function duaCard(d,isToday){
     <h2 style="font-size:24px;margin-top:10px">${esc(d.t)}</h2>
     <p class="ar big">${d.ar}</p>
     <p class="tr">${esc(d.tr)}</p>
-    <p class="mean">“${esc(d.en)}”</p>
+    <p class="mean qm">“${esc(d.en)}”</p>
     <p class="src">${esc(d.src)}</p>
     ${audBtns(d.id,AUDNOTE[d.id]||AUDNOTE_X[d.id])}
     <div class="mission"><b>Tip:</b> ${esc(d.tip)}</div>
@@ -572,25 +628,25 @@ function makeQ(type){
   if(type==='dua'){
     const pool=mine(DUAS),d=pick(pool),others=shuffle(DUAS.filter(x=>x.id!==d.id&&x.ar!==d.ar)).slice(0,2);
     const opts=shuffle([d,...others]);
-    return {p:`Which dua do we say: ${d.t.toLowerCase()}?`,opts:opts.map(o=>({ar:o.ar,t:o.tr})),ans:opts.indexOf(d)};
+    return {p:t('Which dua do we say: {a}?',{a:LANG==='ml'?d.t:d.t.toLowerCase()}),opts:opts.map(o=>({ar:o.ar,t:o.tr})),ans:opts.indexOf(d)};
   }
   if(type==='ayah'){
     const pool=mine(SURAHS).filter(s=>s.a.length>=3),s=pick(pool),i=Math.random()*(s.a.length-1)|0,right=s.a[i+1][0];
     let wrong=s.a.map(a=>a[0]).filter((a,j)=>j!==i&&j!==i+1&&a!==right);
     if(wrong.length<2)wrong=wrong.concat(SURAHS.filter(x=>x!==s).flatMap(x=>x.a.map(a=>a[0])));
     const opts=shuffle([right,...shuffle([...new Set(wrong)]).slice(0,2)]);
-    return {p:`Surah ${s.name}: what comes next?`,show:s.a[i][0],opts:opts.map(o=>({ar:o})),ans:opts.indexOf(right)};
+    return {p:t('Surah {a}: what comes next?',{a:s.name}),show:s.a[i][0],opts:opts.map(o=>({ar:o})),ans:opts.indexOf(right)};
   }
   if(type==='letter'){
     const L=pick(LETTERS),opts=shuffle([L,...shuffle(LETTERS.filter(x=>x!==L)).slice(0,2)]);
-    return {p:'What is this letter called?',show:L[0],big:1,opts:opts.map(o=>({t:o[1]})),ans:opts.indexOf(L)};
+    return {p:t('What is this letter called?'),show:L[0],big:1,opts:opts.map(o=>({t:o[1]})),ans:opts.indexOf(L)};
   }
   if(type==='names'){
     const n=pick(NAMES),opts=shuffle([n,...shuffle(NAMES.filter(x=>x!==n)).slice(0,2)]);
-    return {p:`What does ${n[1]} mean?`,show:n[0],opts:opts.map(o=>({t:o[2]})),ans:opts.indexOf(n)};
+    return {p:t('What does {a} mean?',{a:n[1]}),show:n[0],opts:opts.map(o=>({t:LANG==='ml'?NAMES_ML[NAMES.indexOf(o)]:o[2]})),ans:opts.indexOf(n)};
   }
   const l=pick(LESSONS),others=shuffle(LESSONS.filter(x=>x!==l)).slice(0,2),opts=shuffle([l,...others]);
-  return {p:`“${l.x}” Which lesson is this?`,opts:opts.map(o=>({t:o.t})),ans:opts.indexOf(l)};
+  return {p:t('“{a}” Which lesson is this?',{a:l.x}),opts:opts.map(o=>({t:o.t})),ans:opts.indexOf(l)};
 }
 function startQuiz(type){
   const qs=Array.from({length:5},()=>makeQ(type==='mix'?pick(['dua','ayah','letter','manners','names']):type));
@@ -607,7 +663,7 @@ function quizView(){
   }
   const c=q.qs[q.i];
   return `<button class="back" data-act="qexit">← All games</button><div class="card">
-    <span class="tag">Question ${q.i+1} of 5</span>
+    <span class="tag">${t('Question {a} of 5',{a:q.i+1})}</span>
     <h3 style="font-size:22px;margin:12px 0 0;line-height:1.3">${esc(c.p)}</h3>
     ${c.show?`<p class="ar" style="text-align:center;margin:8px 0 0;font-size:${c.big?'88px':'28px'};line-height:1.6">${c.show}</p>`:''}
     <div class="opts">${c.opts.map((o,j)=>{
@@ -632,7 +688,7 @@ const USE=[['Today','The dua of the day, morning or evening adhkar, the Name of 
 const REWARDS=[['Say the dua of the day',3],['Know a dua by heart',5],['Each good deed',1],['Complete a mission',2],['Name of Allah for today',2],['Read an ayah',1],['Memorise a surah',10],['Learn a letter or a Name',1],['Finish a set of adhkar',5],['Right quiz answer (up to 15 a day)',1]];
 function installCard(){
   const st=offlineState(),inst=isStandalone(),mine=isIOS?'ios':isAndroid?'android':'pc';
-  const plat=(k,t)=>`<details class="plat" ${k===mine?'open':''}><summary>${t}${k===mine?' · this device':''}</summary><ol class="steps">${STEPS[k].map(x=>`<li><span>${x}</span></li>`).join('')}</ol></details>`;
+  const plat=(k,ttl)=>`<details class="plat" ${k===mine?'open':''}><summary>${t(ttl)}${k===mine?' · '+t('this device'):''}</summary><ol class="steps">${(LANG==='ml'?STEPS_ML:STEPS)[k].map(x=>`<li><span>${x}</span></li>`).join('')}</ol></details>`;
   return `<div class="card"><span class="tag">Install</span>
    <h2 style="font-size:26px;margin:10px 0 4px">${inst?'Noor Kids is installed':'Put Noor Kids on your phone'}</h2>
    <p style="margin:0">${inst?'You are using the installed app. It works without internet.':'Install it once with internet. After that it opens from your home screen and works without internet, audio included.'}</p>
@@ -640,6 +696,20 @@ function installCard(){
    ${installEvt&&!inst?'<button class="go" data-act="install">Install Noor Kids</button>':''}
    ${inst?'':plat('ios','iPhone or iPad')+plat('android','Android phone')+plat('pc','Computer')}
   </div>`;
+}
+const waMsg=()=>encodeURIComponent(t('Assalamu alaikum! Noor Kids helps children learn daily duas, adhkar, short surahs and the 99 Names of Allah. It works offline: ')+APP_URL);
+const shareRow=()=>`<div class="share"><a href="https://wa.me/?text=${waMsg()}" target="_blank" rel="noopener" class="wa"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6z"/><path fill="#fff" d="M21.9 18.7c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.4-.3-.7-.5z"/></svg>Share on WhatsApp</a><button data-act="copylink">Copy link</button></div>`;
+function getAppCard(){
+  const inst=isStandalone(),mine=isIOS?'ios':isAndroid?'android':'pc';
+  if(inst)return `<div class="card getapp" id="getApp"><span class="tag">Share</span><h3 style="font-size:22px;margin:10px 0 2px">Share Noor Kids with family</h3><p class="note" style="margin:0">Send the link so other children can learn too.</p>${shareRow()}</div>`;
+  const quick=hintOff()?'':(installEvt?`<button class="go" data-act="install">Install Noor Kids</button>`:
+    `<ol class="steps">${(LANG==='ml'?STEPS_ML:STEPS)[mine].slice(0,3).map(x=>`<li><span>${x}</span></li>`).join('')}</ol>`);
+  return `<div class="card getapp" id="getApp"><span class="tag">Get the app</span>
+   <h3 style="font-size:22px;margin:10px 0 2px">Get Noor Kids on your phone</h3>
+   <p class="note" style="margin:0">Install it once with internet. Then it opens from your home screen and works without internet.</p>
+   ${quick}
+   ${shareRow()}
+   <div class="gaFoot"><button class="lnk" data-tab="help">All install steps</button>${hintOff()?'':'<button class="lnk" data-act="hidehint">Hide install steps</button>'}</div></div>`;
 }
 const VIEWS={
  setup(){
@@ -650,25 +720,24 @@ const VIEWS={
    <input class="field" id="kidName" maxlength="20" required autocomplete="off">
    <p style="font-weight:700;margin:12px 0 0">Age group</p>${levelPicker(ui.lvl,'newlvl')}
    <button class="go">Start learning, bismillah</button></form>
-   ${R.kids.length?'<button type="button" class="go" data-act="canceladd" style="background:var(--line);color:var(--ink)">Cancel</button>':''}</div>`;
+   ${R.kids.length?'<button type="button" class="go" data-act="canceladd" style="background:var(--line);color:var(--ink)">Cancel</button>':''}</div>`+(R.kids.length?'':getAppCard());
  },
  today(){
   const k=K(),d=k.deeds[today]||[],next=mine(SURAHS).find(s=>!k.hifz[s.id]);
   const ni=dayNo%NAMES.length,nm=NAMES[ni],nk=(k.names||{})[ni];
-  const hint=!isStandalone()&&!isFile&&!hintOff()?`<div class="hint"><p>Put Noor Kids on your home screen so it works without internet.</p><button data-tab="help">How</button><button class="x" data-act="hidehint" aria-label="Hide">✕</button></div>`:'';
-  return hint+adhkarCard()+duaCard(todayDua(),true)+
+  return getAppCard()+adhkarCard()+duaCard(todayDua(),true)+
    `<div class="card" style="text-align:center"><span class="tag">Name of Allah for today</span>
     <p class="ar" style="font-size:54px;margin:8px 0 0;line-height:1.6">${nm[0]}</p>
     <p style="font-size:22px;font-weight:800;margin:0">${esc(nm[1])}</p>
-    <p class="mean" style="margin-top:2px">${esc(nm[2])}</p>
-    ${ui.ml&&ui.ml!=='en'?`<p class="ml" style="font-weight:600;margin:0 0 4px">${esc(NAMES_ML[ni])}</p>`:''}
+    ${LANG==='ml'?'':`<p class="mean" style="margin-top:2px">${esc(nm[2])}</p>`}
+    ${LANG==='ml'||(ui.ml&&ui.ml!=='en')?`<p class="ml" style="font-weight:600;margin:0 0 4px">${esc(NAMES_ML[ni])}</p>`:''}
     <button class="go ${nk?'done':''}" data-act="name" data-i="${ni}">${nk?'I learned this name ✓':'I learned this name  +2'}</button>
     <button class="go" data-tab="lessons" data-open="names" style="background:var(--sky)">See all 99 names</button></div>`+
    `<div class="card"><span class="tag">My good deeds today</span>
     <p class="note" style="margin:8px 0 0">Tap each one you did. +1 star each.</p>
     <div class="deeds">${DEEDS.map(x=>`<button class="${d.includes(x[0])?'on':''}" data-act="deed" data-id="${x[0]}"><span class="dot ${d.includes(x[0])?'on':''}"></span>${x[1]}</button>`).join('')}</div></div>`+
    lessonCard(todayLesson,true)+
-   (next?`<div class="card"><span class="tag">Quran goal</span><h3 style="font-size:24px;margin:10px 0 4px">Keep going with ${esc(next.name)}</h3>
+   (next?`<div class="card"><span class="tag">Quran goal</span><h3 style="font-size:24px;margin:10px 0 4px">${t('Keep going with')} ${esc(next.name)}</h3>
    <p class="ar" style="font-size:26px;text-align:center;margin:0">${next.ar}</p>
    <button class="go" data-tab="quran" data-open="${next.id}" style="background:var(--mint)">Practise now</button></div>`:'');
  },
@@ -693,19 +762,19 @@ const VIEWS={
   if(ui.open){
    const s=SURAHS.find(x=>x.id===ui.open),got=k.ayah[s.id]||[];
    return `<button class="back" data-open="">← Quran corner</button><div class="card">
-    <span class="tag">Surah ${esc(s.name)} · ${esc(s.m)}</span>
+    <span class="tag">${t('Surah')} ${esc(s.name)} · ${esc(s.m)}</span>
     <p class="ar" style="font-size:40px;text-align:center;margin:6px 0">${s.ar}</p>
     ${audBtns('s_'+s.id,'Listen first, then read along.')}
     <div class="mission" style="margin:14px 0"><b>What it teaches:</b> ${esc(s.lesson)}</div>
     <p class="note">Read each ayah 3 times, then tap it.</p>
-    ${s.a.map((a,i)=>`<button class="ayah ${got.includes(i)?'on':''}" data-act="ayah" data-id="${s.id}" data-i="${i}"><span class="ar">${a[0]} ﴿${(i+1).toLocaleString('ar-EG')}﴾</span><span class="en"><span class="n">${i+1}</span>${esc(a[1])}</span></button>`).join('')}
+    ${s.a.map((a,i)=>`<button class="ayah ${got.includes(i)?'on':''}" data-act="ayah" data-id="${s.id}" data-i="${i}"><span class="ar">${a[0]} ﴿${(i+1).toLocaleString('ar-EG')}﴾</span><span class="en qm"><span class="n">${i+1}</span>${esc(a[1])}</span></button>`).join('')}
     <div class="bar"><i style="width:${Math.round(got.length/s.a.length*100)}%"></i></div>
     <button class="go ${k.hifz[s.id]?'done':''}" data-act="hifz" data-id="${s.id}">${k.hifz[s.id]?'Memorised! MashaAllah ✓':'I memorised this surah  +10'}</button></div>`;
   }
-  const row=s=>{const g=(k.ayah[s.id]||[]).length;return `<button data-open="${s.id}"><span class="dot ${k.hifz[s.id]?'on':''}"></span><span>${esc(s.name)}<small>${esc(s.m)} · ${g}/${s.a.length} ayahs practised</small></span><span class="ar">${s.ar}</span></button>`};
+  const row=s=>{const g=(k.ayah[s.id]||[]).length;return `<button data-open="${s.id}"><span class="dot ${k.hifz[s.id]?'on':''}"></span><span>${esc(s.name)}<small>${esc(s.m)} · ${g}/${s.a.length} ${t('ayahs practised')}</small></span><span class="ar">${s.ar}</span></button>`};
   const more=SURAHS.filter(s=>(LV[s.id]||1)>k.lvl);
   return `<div class="sec"><h2>Quran corner</h2><div class="list">
-   <button data-open="alifba" style="border-color:var(--sun)"><span class="dot ${Object.keys(k.letters).length>=28?'on':''}"></span><span>Alif Ba: Arabic letters<small>${Object.keys(k.letters).length}/28 letters learned</small></span><span class="ar">أ ب ت</span></button>
+   <button data-open="alifba" style="border-color:var(--sun)"><span class="dot ${Object.keys(k.letters).length>=28?'on':''}"></span><span>Alif Ba: Arabic letters<small>${Object.keys(k.letters).length}/28 ${t('letters learned')}</small></span><span class="ar">أ ب ت</span></button>
    ${mine(SURAHS).map(row).join('')}</div>`+
    (more.length?`<p class="note" style="margin:16px 0 8px">Next surahs, when you’re ready:</p><div class="list">${more.map(row).join('')}</div>`:'')+`</div>`;
  },
@@ -715,36 +784,36 @@ const VIEWS={
    <div class="card"><span class="tag">Al-Asma’ al-Husna</span>
     <h2 style="font-size:28px;margin:10px 0 4px">The 99 Names of Allah</h2>
     <p style="margin:0">The Prophet ﷺ said Allah has 99 names, and whoever learns them will enter Jannah.</p>
-    <p class="note" style="margin:4px 0 8px">Bukhari & Muslim · Say each name and its meaning, then tap it. ${nc} of 99 learned.</p>
+    <p class="note" style="margin:4px 0 8px"><span>${t('Bukhari & Muslim')}</span> · <span>Say each name and its meaning, then tap it. ${nc} of 99 learned.</span></p>
     <div class="bar"><i style="width:${Math.round(nc/99*100)}%"></i></div>
     <div class="lang" role="group" aria-label="Meaning language">${[['en','English'],['ml','മലയാളം'],['both','Both']].map(x=>`<button data-act="lang" data-v="${x[0]}" aria-pressed="${(ui.ml||'en')===x[0]}" class="${x[0]==='ml'?'ml':''}">${x[1]}</button>`).join('')}</div>
     ${ui.ml&&ui.ml!=='en'?'<p class="note" style="margin:4px 0 0">Malayalam meanings are simple explanations for children. Parents, please check them with your teacher.</p>':''}</div>
    <div class="names">${NAMES.map((n,i)=>`<button class="${kn[i]?'on':''}" data-act="name" data-i="${i}"><span class="num">${i+1}</span><span class="ar">${n[0]}</span><b>${esc(n[1])}</b>${ui.ml!=='ml'?`<small>${esc(n[2])}</small>`:''}${ui.ml!=='en'?`<small class="ml">${esc(NAMES_ML[i])}</small>`:''}</button>`).join('')}</div>
    <p class="note">Parents: this list follows the narration in Tirmidhi that most books use.</p>`;
   return `<div class="sec"><h2>Little lessons</h2></div>
-   <div class="list"><button data-open="names" style="border-color:var(--sun)"><span class="dot ${nc>=99?'on':''}"></span><span>The 99 Names of Allah<small>${nc}/99 names learned</small></span><span class="ar">الأسماء الحسنى</span></button></div>`+lessonCard(todayLesson,true)+
-   LESSONS.filter(l=>l!==todayLesson).map(l=>`<details class="card" style="padding:14px 18px"><summary style="font-weight:700;cursor:pointer;min-height:28px">${esc(l.t)}</summary><p>${esc(l.x)}</p><p class="note">${esc(l.src)} · Mission idea: ${esc(l.job)}</p></details>`).join('');
+   <div class="list"><button data-open="names" style="border-color:var(--sun)"><span class="dot ${nc>=99?'on':''}"></span><span>The 99 Names of Allah<small>${nc}/99 ${t('names learned')}</small></span><span class="ar">الأسماء الحسنى</span></button></div>`+lessonCard(todayLesson,true)+
+   LESSONS.filter(l=>l!==todayLesson).map(l=>`<details class="card" style="padding:14px 18px"><summary style="font-weight:700;cursor:pointer;min-height:28px">${esc(l.t)}</summary><p>${esc(l.x)}</p><p class="note">${esc(l.src)} · ${t('Mission idea:')} ${esc(l.job)}</p></details>`).join('');
  },
  play(){
   if(ui.quiz)return quizView();
   const k=K(),got=k.quiz[today]||0;
   const G=[['dua','Dua match','Pick the right dua'],['ayah','What comes next?','Finish the ayah'],['letter','Letter quiz','Name the letter'],['manners','Good manners','Match the lesson'],['names','Names of Allah','Pick the meaning'],['mix','Surprise mix','A bit of everything']];
-  return `<div class="sec"><h2>Play and learn</h2><p class="note" style="margin:-6px 0 12px">Each right answer is +1 star (up to ${QUIZ_DAILY} a day). Today: ${got}/${QUIZ_DAILY}.</p></div>
+  return `<div class="sec"><h2>Play and learn</h2><p class="note" style="margin:-6px 0 12px">${t('Each right answer is +1 star (up to {a} a day). Today: {b}/{a}.',{a:QUIZ_DAILY,b:got})}</p></div>
    <div class="games">${G.map(g=>`<button data-act="quiz" data-id="${g[0]}">${g[1]}<small>${g[2]}</small></button>`).join('')}</div>`;
  },
  help(){
-  const msg=encodeURIComponent('Assalamu alaikum! Noor Kids helps children learn daily duas, adhkar, short surahs and the 99 Names of Allah. It works offline: '+APP_URL);
+  const msg=encodeURIComponent(t('Assalamu alaikum! Noor Kids helps children learn daily duas, adhkar, short surahs and the 99 Names of Allah. It works offline: ')+APP_URL);
   return `<div class="sec"><h2>Help and install</h2></div>`+installCard()+
-  `<div class="card"><span class="tag">How to use</span>${USE.map(u=>`<p style="margin:10px 0 0"><b>${u[0]}:</b> ${esc(u[1])}</p>`).join('')}</div>
-   <div class="card"><span class="tag">How to earn stars</span><div class="rw">${REWARDS.map(r=>`<span>${esc(r[0])}</span><b>+${r[1]}</b>`).join('')}</div>
+  `<div class="card"><span class="tag">How to use</span>${USE.map((u,i)=>`<p style="margin:10px 0 0"><b>${t(u[0])}:</b> ${esc(LANG==='ml'?USE_ML[i]:u[1])}</p>`).join('')}</div>
+   <div class="card"><span class="tag">How to earn stars</span><div class="rw">${REWARDS.map((r,i)=>`<span>${esc(LANG==='ml'?REWARDS_ML[i]:r[0])}</span><b>+${r[1]}</b>`).join('')}</div>
     <p class="note" style="margin:10px 0 0">Each reward counts once, so stars stay fair. Stars unlock badges in the Me tab.</p></div>
    <div class="card"><span class="tag">For parents</span>
-    <p style="margin:10px 0 0">Add each child in <b>Me → Parents’ area</b> and choose their age group. Duas and surahs are picked to match.</p>
+    <p style="margin:10px 0 0">${t('Add each child in Me → Parents’ area and choose their age group. Duas and surahs are picked to match.')}</p>
     <p style="margin:8px 0 0">Progress is saved on this phone only. Each child has their own stars and streak.</p>
     <p style="margin:8px 0 0">Sit with your child for the Quran corner and listen to their recitation. The audio is for learning, not a replacement for a teacher.</p>
     <p style="margin:8px 0 0">If sound doesn’t play on iPhone, turn off the silent switch and turn the volume up.</p></div>
    <div class="card"><span class="tag">Share Noor Kids</span><p style="margin:10px 0 0;overflow-wrap:anywhere">${APP_URL}</p>
-    <div class="share"><a href="https://wa.me/?text=${msg}" target="_blank" rel="noopener">Share on WhatsApp</a><button data-act="copylink">Copy link</button></div></div>
+    ${shareRow()}</div>
    <div class="card"><span class="tag">About</span>
     <p style="margin:10px 0 0">Dua audio: Hisn al-Muslim recordings (hisnmuslim.com and other Hisn al-Muslim audio). Hisn al-Muslim by Shaykh Sa‘id bin ‘Ali bin Wahf al-Qahtani.</p>
     <p style="margin:8px 0 0">Quran recitation: Sa‘ad Al-Ghamdi and Mishary Rashid Alafasy.</p>
@@ -764,6 +833,9 @@ const VIEWS={
      <button class="${c.id===R.cur?'cur':''}" data-act="switch" data-id="${c.id}">${c.id===R.cur?'Active':'Switch'}</button></div>`).join('')}
     <button class="go" data-act="add" style="background:var(--sky)">Add another child</button>
     <p style="font-weight:700;margin:18px 0 0">${esc(k.name)}’s age group</p>${levelPicker(k.lvl,'setlvl')}
+    <p style="font-weight:700;margin:14px 0 0">Hijri date</p><p class="note" style="margin:0">If the Islamic date is a day different where you live, adjust it here.</p>
+    <div class="lvl">${[-1,0,1].map(v=>`<button type="button" data-act="hijadj" data-v="${v}" aria-pressed="${hijAdj()===v}">${v===0?'As shown':(v>0?'+1 day':'−1 day')}</button>`).join('')}</div>
+    
     <p class="note"><b>Credits:</b> Dua audio from the Hisn al-Muslim recordings at hisnmuslim.com. Other dua and adhkar audio from Hisn al-Muslim audio recordings. Quran recitation by Mishary Rashid Alafasy (2:201, 2:255, 17:24, 20:114, via VerseByVerseQuran.com) and Sa‘ad Al-Ghamdi (all 9 surahs and the 3 Quls). Hisn al-Muslim by Shaykh Sa‘id bin ‘Ali bin Wahf al-Qahtani.</p>
     <p class="note">Everything is saved on this device and works without internet. Sit with your child for the Quran corner and listen to their recitation.</p>
     <button class="go" data-act="reset" style="background:var(--line);color:var(--ink)">Remove ${esc(k.name)}’s progress</button></div>`;
@@ -778,6 +850,7 @@ function render(){
   document.getElementById('tabs').parentElement.style.display=setup?'none':'';
   document.getElementById('tabs').innerHTML=TABS.map(t=>`<button data-tab="${t[0]}" ${ui.tab===t[0]?'aria-current="page"':''}><svg viewBox="0 0 24 24">${t[2]}</svg>${t[1]}</button>`).join('');
   document.getElementById('view').innerHTML=setup?VIEWS.setup():VIEWS[ui.tab]();
+  if(LANG==='ml'){trDOM(document.getElementById('view'));trDOM(document.getElementById('tabs'));trDOM(document.querySelector('.hi'))}
 }
 
 document.addEventListener('click',e=>{
@@ -800,13 +873,15 @@ document.addEventListener('click',e=>{
    case 'letter':if(!k.letters[d.i]){k.letters[d.i]=1;earn(1,LETTERS[d.i][1]+'!')}break;
    case 'dhikr':{const g=adhGot(d.s),a=ADHKAR.find(x=>x.id===d.id),need=adhNeed(a);if((g[a.id]||0)>=need)return;const was=adhDone(d.s);g[a.id]=(g[a.id]||0)+1;save();
      if(!was&&adhDone(d.s)){earn(5,d.s==='m'?'Morning adhkar complete!':d.s==='s'?'After salah adhkar complete!':'Evening adhkar complete!')}
-     if(need>1&&g[a.id]<need){b.textContent='Tap after each one · '+g[a.id]+' / '+need;return}break}
+     if(need>1&&g[a.id]<need){b.textContent=t('Tap after each one')+' · '+g[a.id]+' / '+need;return}break}
    case 'name':{k.names=k.names||{};if(!k.names[d.i]){k.names[d.i]=1;earn(d.i==dayNo%NAMES.length?2:1,NAMES[d.i][1]+'!')}break}
    case 'play':playDua(d.id,+d.n);return;
    case 'lang':ui.ml=d.v;try{localStorage.setItem('noorKids.ml',d.v)}catch(e){}break;
    case 'install':if(installEvt){installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;render()})}return;
    case 'copylink':try{navigator.clipboard.writeText(APP_URL).then(()=>toast('Link copied'),()=>toast('Copy the link above'))}catch(e){toast('Copy the link above')}return;
    case 'hidehint':try{localStorage.setItem('noorKids.hint','off')}catch(e){}break;
+   case 'uilang':try{localStorage.setItem('noorKids.lang',d.v);if(d.v==='ml'&&!localStorage.getItem('noorKids.ml'))localStorage.setItem('noorKids.ml','ml')}catch(e){}if(d.v!==LANG){stopAudio();location.reload()}return;
+   case 'hijadj':try{localStorage.setItem('noorKids.hijri',d.v)}catch(e){}showDates();break;
    case 'quiz':startQuiz(d.id);break;
    case 'qagain':startQuiz(ui.quiz.type);break;
    case 'qexit':ui.quiz=null;break;
@@ -814,7 +889,7 @@ document.addEventListener('click',e=>{
      if(q.picked===q.qs[q.i].ans){q.score++;if((k.quiz[today]||0)<QUIZ_DAILY){k.quiz[today]=(k.quiz[today]||0)+1;earn(1,'',true)}}break}
    case 'qnext':ui.quiz.i++;ui.quiz.picked=null;break;
    case 'reset':
-     if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to remove '+k.name;return}
+     if(!b.dataset.sure){b.dataset.sure=1;b.textContent=t('Tap again to remove {a}',{a:k.name});return}
      R.kids=R.kids.filter(c=>c!==k);R.cur=R.kids[0]?.id||null;save();ui.tab='today';toast('Removed');break;
    default:return;
   }
@@ -823,13 +898,15 @@ document.addEventListener('click',e=>{
 document.addEventListener('submit',e=>{
   if(e.target.id!=='kidForm')return;
   e.preventDefault();const v=document.getElementById('kidName').value.trim();if(!v)return;
-  const k=newKid(v,ui.lvl);R.kids.push(k);R.cur=k.id;save();ui.add=false;ui.tab='today';render();toast('Bismillah, '+v+'! Let’s begin.');
+  const k=newKid(v,ui.lvl);R.kids.push(k);R.cur=k.id;save();ui.add=false;ui.tab='today';render();toast(t('Bismillah, {a}! Let’s begin.',{a:v}));
 });
 
-document.getElementById('dateLine').textContent=now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+' · Let’s earn some stars';
+document.getElementById('dateLine').textContent=now.toLocaleDateString(LANG==='ml'?'ml-IN':'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+showDates();
+if(LANG==='ml'){document.documentElement.lang='ml';document.documentElement.classList.add('lang-ml')}
 const h=window.claude?.hot;
 h?.snapshot?.(()=>({ui}));
-const start=d=>{load();try{ui.ml=localStorage.getItem('noorKids.ml')||ui.ml}catch(e){}if(d&&d.ui)ui={...ui,...d.ui};render()};
+const start=d=>{load();try{ui.ml=localStorage.getItem('noorKids.ml')||(LANG==='ml'?'ml':ui.ml)}catch(e){}if(d&&d.ui)ui={...ui,...d.ui};render()};
 window.__noorRender=()=>{if(K())render()};
 h?.ready?h.ready(start):start(h?.data??{});
 }

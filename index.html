@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noor Kids</title>
+<meta name="claude:search" content="A colourful Islamic learning app for children with a daily dua, morning and evening adhkar with tap counters, the 99 Names of Allah with English and Malayalam meanings, short surahs of the Quran to practise ayah by ayah, and small daily lessons on Islamic manners with a mission to complete. Includes audio for everyday duas, Arabic letters, quiz games, a good-deeds checklist, age levels and several child profiles. Children earn stars, keep a daily streak and unlock badges. Looks like a friendly phone app with a night-sky header, crescent moon and mosque, and a bottom tab bar.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3b2d8f">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Noor Kids">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Malayalam:wght@500;700&family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff6e6,#17123a);--card:light-dark(#ffffff,#241d55);--ink:light-dark(#2a1f5c,#f6efff);--soft:light-dark(#6b5f95,#bdb3e6);--sky:#3b2d8f;--sun:#ffc83d;--coral:#ff6b4f;--mint:#2bb39a;--line:light-dark(#efe3cc,#3a3178)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Baloo 2","Nunito","Segoe UI Rounded",system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+h1,h2,h3{line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:16px;min-height:44px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.ar{font-family:Amiri,"Noto Naskh Arabic","Geeza Pro","Traditional Arabic","Arabic Typesetting","Times New Roman",serif;direction:rtl;line-height:2}
+.wrap{max-width:620px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--sky);color:#fff;display:flex;flex-direction:column;overflow:hidden}
+header svg.scene{display:block;width:100%;height:auto;max-height:200px;order:2;margin-top:-30px}
+.hi{position:relative;z-index:1;padding:22px 0 0}
+.hi .wrap{width:100%;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.hi h1{font-size:clamp(30px,6vw,46px);font-weight:800}
+.hi p{margin:4px 0 0;color:#e5ddff;font-size:16px}
+.pill{background:var(--sun);color:#2a1f5c;border-radius:999px;padding:6px 14px;font-weight:800;display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:18px}
+.pill svg{width:22px;height:22px}
+.nameRow{margin-top:10px;display:flex;gap:8px}
+.nameRow input{font:inherit;font-size:16px;border:0;border-radius:12px;padding:8px 12px;width:170px;min-height:44px}
+.nameRow button{background:var(--coral);color:#fff;padding:0 14px;font-weight:700}
+</style>
+<header>
+  <svg class="scene" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <rect width="800" height="300" fill="#3b2d8f"/>
+    <g fill="#ffe9a8">
+      <circle cx="90" cy="60" r="3"/><circle cx="210" cy="120" r="2"/><circle cx="330" cy="40" r="2.5"/><circle cx="470" cy="90" r="2"/><circle cx="560" cy="30" r="3"/><circle cx="740" cy="140" r="2.5"/><circle cx="40" cy="160" r="2"/><circle cx="420" cy="150" r="2"/>
+    </g>
+    <circle cx="680" cy="70" r="40" fill="#ffc83d"/><circle cx="698" cy="58" r="36" fill="#3b2d8f"/>
+    <path d="M0 300V250Q200 225 400 245T800 235V300Z" fill="#2bb39a"/>
+    <g fill="#ff6b4f">
+      <rect x="300" y="190" width="200" height="80" rx="6"/>
+      <path d="M330 192Q330 120 400 105Q470 120 470 192Z"/>
+      <rect x="250" y="130" width="22" height="140" rx="4"/><path d="M246 134L261 100L276 134Z"/>
+      <rect x="528" y="130" width="22" height="140" rx="4"/><path d="M524 134L539 100L554 134Z"/>
+    </g>
+    <path d="M400 105V84" stroke="#ffc83d" stroke-width="4"/><circle cx="400" cy="80" r="6" fill="#ffc83d"/>
+    <path d="M384 270V232Q400 212 416 232V270Z" fill="#3b2d8f"/>
+    <g fill="#ffc83d"><path d="M335 228q10-14 20 0v18h-20z"/><path d="M445 228q10-14 20 0v18h-20z"/></g>
+    <g stroke="#ffe9a8" stroke-width="2"><path d="M120 0V70"/><path d="M160 0V40"/></g>
+    <g fill="#ffc83d"><rect x="110" y="70" width="20" height="28" rx="6"/><rect x="150" y="40" width="20" height="28" rx="6"/></g>
+  </svg>
+  <div class="hi"><div class="wrap">
+    <div>
+      <h1 id="greet">Assalamu alaikum!</h1>
+      <p id="dateLine"></p>
+      <button class="who" id="who" data-tab="me">Switch child</button>
+    </div>
+    <div class="pill" aria-label="Stars"><svg viewBox="0 0 24 24"><path fill="#ff6b4f" d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg><span id="starCount">0</span></div>
+  </div></div>
+</header>
+
+<style>
+main{padding-top:20px}
+.card{background:var(--card);border-radius:24px;padding:20px;margin-bottom:16px;border:2px solid var(--line)}
+.tag{display:inline-block;background:var(--sun);color:#2a1f5c;font-weight:700;border-radius:999px;padding:2px 12px;font-size:14px}
+.big{font-size:clamp(30px,7vw,42px);text-align:center;margin:12px 0 4px;color:var(--ink)}
+.tr{text-align:center;font-style:italic;color:var(--soft);margin:0}
+.mean{text-align:center;font-size:19px;font-weight:600;margin:10px 0 4px}
+.src{text-align:center;color:var(--soft);font-size:14px;margin:0}
+.go{display:block;width:100%;margin-top:16px;background:var(--coral);color:#fff;font-weight:800;font-size:19px}
+.go.done{background:var(--mint)}
+.sec h2{font-size:28px;margin:4px 0 12px}
+.list button{display:flex;width:100%;text-align:start;align-items:center;gap:12px;background:var(--card);color:var(--ink);border:2px solid var(--line);padding:12px 16px;margin-bottom:10px;font-weight:700}
+.list button small{display:block;font-weight:500;color:var(--soft)}
+.list .ar{margin-inline-start:auto;font-size:22px;line-height:1.4}
+.dot{width:14px;height:14px;border-radius:50%;flex:none;background:var(--line)}
+.dot.on{background:var(--mint)}
+.back{background:none;color:var(--soft);font-weight:700;padding:0;margin-bottom:8px}
+.ayah{display:block;width:100%;background:var(--bg);color:var(--ink);border:2px solid var(--line);padding:12px 16px;margin-bottom:10px;text-align:start}
+.ayah.on{border-color:var(--mint);background:light-dark(#e3f7f2,#1d4a4a)}
+.ayah .ar{font-size:28px;display:block;text-align:right}
+.ayah span.en{display:block;font-size:16px;color:var(--soft)}
+.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--sun);color:#2a1f5c;font-size:14px;font-weight:800;margin-inline-end:6px}
+.lesson h3{font-size:26px;margin:8px 0}
+.mission{background:light-dark(#fff1c7,#3b3270);border-radius:16px;padding:12px 16px;margin-top:12px}
+.mission b{color:var(--coral)}
+.badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.badge{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px;text-align:center;opacity:.45}
+.badge.on{opacity:1;border-color:var(--sun)}
+.badge svg{width:52px;height:52px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.stats div{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:12px;text-align:center}
+.stats b{display:block;font-size:34px;line-height:1.1;color:var(--coral)}
+.bar{height:16px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--sun);border-radius:99px;transition:width .5s}
+.note{font-size:14px;color:var(--soft)}
+.aud{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.aud button{background:var(--mint);color:#fff;font-weight:800;font-size:17px}
+.aud button.on{background:var(--coral)}
+.who{margin-top:10px;background:#ffffff26;color:#fff;font-weight:700;padding:0 14px;font-size:15px}
+.deeds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.deeds button{background:var(--bg);color:var(--ink);border:2px solid var(--line);font-weight:700;text-align:start;padding:8px 12px;display:flex;align-items:center;gap:8px}
+.deeds button.on{border-color:var(--mint);background:light-dark(#e3f7f2,#1d4a4a)}
+.letters{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
+.letters button{background:var(--card);color:var(--ink);border:2px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:6px 0;font-weight:700;font-size:14px}
+.letters button .ar{font-size:34px;line-height:1.5}
+.letters button.on{border-color:var(--mint);background:light-dark(#e3f7f2,#1d4a4a)}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opts button{background:var(--bg);color:var(--ink);border:3px solid var(--line);padding:10px 14px;font-weight:700;text-align:center}
+.opts button .ar{display:block;font-size:24px;line-height:1.7}
+.opts button.right{border-color:var(--mint);background:light-dark(#e3f7f2,#1d4a4a)}
+.opts button.wrong{border-color:var(--coral);opacity:.7}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.games button{background:var(--card);color:var(--ink);border:2px solid var(--line);padding:16px;text-align:start;font-weight:800;font-size:19px;min-height:110px;display:flex;flex-direction:column;justify-content:space-between}
+.games button small{font-weight:500;font-size:14px;color:var(--soft)}
+.lvl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 14px}
+.lvl button{background:var(--bg);color:var(--ink);border:2px solid var(--line);font-weight:700;padding:6px;line-height:1.2}
+.lvl button[aria-pressed=true]{border-color:var(--coral);background:light-dark(#ffe9e3,#4a2b4a)}
+.field{font:inherit;font-size:16px;width:100%;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:8px 12px;min-height:44px}
+.ml{font-family:"Noto Sans Malayalam","Malayalam Sangam MN","Kartika",sans-serif;line-height:1.5}
+.lang{display:inline-flex;background:var(--bg);border:2px solid var(--line);border-radius:999px;padding:3px;margin:6px 0 4px}
+.lang button{background:none;color:var(--ink);border-radius:999px;padding:0 14px;font-weight:700;min-height:38px}
+.lang button[aria-pressed=true]{background:var(--sky);color:#fff}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.names button{background:var(--card);color:var(--ink);border:2px solid var(--line);display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 8px;position:relative;gap:0}
+.names button .ar{font-size:30px;line-height:1.7}
+.names button small{color:var(--soft);font-size:13px;line-height:1.3}
+.names button .num{position:absolute;top:6px;inset-inline-start:8px;font-size:12px;color:var(--soft)}
+.names button.on{border-color:var(--mint);background:light-dark(#e3f7f2,#1d4a4a)}
+.kid{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:2px solid var(--line)}
+.kid:first-of-type{border-top:0}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--sun);color:#2a1f5c;font-weight:800;font-size:20px;flex:none}
+.kid .grow{flex:1}
+.kid button{background:var(--sky);color:#fff;padding:0 14px;font-weight:700}
+.kid button.cur{background:var(--mint)}
+</style>
+<main class="wrap" id="view" aria-live="polite"></main>
+
+<style>
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2px solid var(--line);z-index:5;padding-bottom:env(safe-area-inset-bottom)}
+nav .wrap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding-block:6px}
+nav button{background:none;color:var(--soft);font-weight:700;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0}
+nav button svg{width:26px;height:26px}
+nav button[aria-current=page]{color:var(--coral);background:light-dark(#fff1e6,#33296e)}
+.toast{position:fixed;left:50%;top:20px;transform:translate(-50%,-150%);background:var(--sun);color:#2a1f5c;font-weight:800;font-size:20px;padding:10px 22px;border-radius:999px;z-index:9;width:max-content;max-width:92vw;text-align:center;transition:transform .35s cubic-bezier(.3,1.6,.6,1);box-shadow:0 8px 24px #0003}
+.toast.show{transform:translate(-50%,0)}
+</style>
+<nav aria-label="Sections"><div class="wrap" id="tabs"></div></nav>
+<div class="toast" id="toast" role="status"></div>
+
+<script>window.AUD={clothes:'audio/clothes.mp3',wc:'audio/wc.mp3',wcout:'audio/wcout.mp3',ate:'audio/ate.mp3',out:'audio/out.mp3',eat:'audio/eat.mp3',sneeze:'audio/sneeze.mp3',good:'audio/good.mp3',kursi:'audio/kursi.mp3',s_fatiha:'audio/s_fatiha.mp3',s_ikhlas:'audio/s_ikhlas.mp3',s_falaq:'audio/s_falaq.mp3',s_nas:'audio/s_nas.mp3',s_kawthar:'audio/s_kawthar.mp3',s_asr:'audio/s_asr.mp3',s_nasr:'audio/s_nasr.mp3',s_kafirun:'audio/s_kafirun.mp3',s_quraysh:'audio/s_quraysh.mp3',salam:'audio/salam.mp3',astg:'audio/astg.mp3',bism:'audio/bism.mp3',fatimah:'audio/fatimah.mp3',h33:'audio/h33.mp3',s33:'audio/s33.mp3',a33:'audio/a33.mp3',hasbi:'audio/hasbi.mp3',kalimat:'audio/kalimat.mp3',radi:'audio/radi.mp3',sayyid:'audio/sayyid.mp3',sleep:'audio/sleep.mp3',subhan:'audio/subhan.mp3',tahlil:'audio/tahlil.mp3',tahlil_s:'audio/tahlil_s.mp3',wake:'audio/wake.mp3',learn:'audio/learn.mp3',parents:'audio/parents.mp3'};</script>
+<script>
+{
+const DUAS=[
+ {id:'eat',t:'Before eating',ar:'بِسْمِ اللَّهِ',tr:'Bismillah',en:'In the name of Allah.',src:'Bukhari & Muslim',tip:'If you forget at the start, say “Bismillahi awwalahu wa akhirahu” when you remember.'},
+ {id:'ate',t:'After eating',ar:'الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ',tr:'Alhamdu lillahil-ladhi at‘amani hadha wa razaqanihi min ghayri hawlin minni wa la quwwah',en:'All praise is for Allah who fed me this and gave it to me, without any power or strength from me.',src:'Abu Dawud & Tirmidhi',tip:'Thank Allah first, then thank the person who cooked!'},
+ {id:'sleep',t:'Before sleeping',ar:'بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا',tr:'Bismika Allahumma amutu wa ahya',en:'In Your name, O Allah, I sleep and I wake up.',src:'Bukhari',tip:'Lie on your right side, just like the Prophet ﷺ did.'},
+ {id:'wake',t:'When waking up',ar:'الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ',tr:'Alhamdu lillahil-ladhi ahyana ba‘da ma amatana wa ilayhin-nushur',en:'All praise is for Allah who gave us life after making us sleep, and to Him we will return.',src:'Bukhari',tip:'Make it the very first thing you say each morning.'},
+ {id:'out',t:'Leaving the house',ar:'بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ',tr:'Bismillah, tawakkaltu ‘alallah, wa la hawla wa la quwwata illa billah',en:'In the name of Allah, I trust in Allah. There is no power and no strength except with Allah.',src:'Abu Dawud & Tirmidhi',tip:'Say it at the door before school.'},
+ {id:'wc',t:'Entering the bathroom',ar:'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ',tr:'Allahumma inni a‘udhu bika minal-khubuthi wal-khaba’ith',en:'O Allah, I ask You to protect me from all bad and harmful things.',src:'Bukhari & Muslim',tip:'Say it before you go in, and step in with your left foot.'},
+ {id:'wcout',t:'Leaving the bathroom',ar:'غُفْرَانَكَ',tr:'Ghufranak',en:'I ask for Your forgiveness.',src:'Abu Dawud & Tirmidhi',tip:'Step out with your right foot.'},
+ {id:'learn',t:'For more knowledge',ar:'رَبِّ زِدْنِي عِلْمًا',tr:'Rabbi zidni ‘ilma',en:'My Lord, increase me in knowledge.',src:'Quran 20:114',tip:'A perfect dua before homework or a test.'},
+ {id:'parents',t:'For my parents',ar:'رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا',tr:'Rabbir-hamhuma kama rabbayani saghira',en:'My Lord, have mercy on them both, as they cared for me when I was little.',src:'Quran 17:24',tip:'Say it for your mum and dad every night.'},
+ {id:'good',t:'For good in both worlds',ar:'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ',tr:'Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina ‘adhaban-nar',en:'Our Lord, give us good in this world and good in the next, and protect us from the Fire.',src:'Quran 2:201',tip:'The Prophet ﷺ made this dua very often.'},
+ {id:'sneeze',t:'After sneezing',ar:'الْحَمْدُ لِلَّهِ',tr:'Alhamdulillah',en:'All praise is for Allah.',src:'Bukhari',tip:'Whoever hears you says “Yarhamukallah” (may Allah have mercy on you).'},
+ {id:'masjid',t:'Entering the masjid',ar:'اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ',tr:'Allahummaf-tah li abwaba rahmatik',en:'O Allah, open for me the doors of Your mercy.',src:'Muslim',tip:'Step in with your right foot.'},
+ {id:'fatimah',t:'Before sleeping: Tasbih of Fatimah',ar:'سُبْحَانَ اللَّهِ ×٣٣ · الْحَمْدُ لِلَّهِ ×٣٣ · اللَّهُ أَكْبَرُ ×٣٤',tr:'SubhanAllah ×33, Alhamdulillah ×33, Allahu akbar ×34',en:'The Prophet ﷺ taught his daughter Fatimah to say these before going to sleep.',src:'Bukhari & Muslim',tip:'Count on the fingers of your right hand.'},
+ {id:'clothes',t:'Putting on clothes',ar:'الْحَمْدُ لِلَّهِ الَّذِي كَسَانِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ',tr:'Alhamdu lillahil-ladhi kasani hadha wa razaqanihi min ghayri hawlin minni wa la quwwah',en:'All praise is for Allah who dressed me in this and gave it to me, without any power or strength from me.',src:'Abu Dawud & Tirmidhi',tip:'Start with your right sleeve.'}
+];
+const SURAHS=[
+ {id:'fatiha',name:'Al-Fatihah',ar:'الفاتحة',m:'The Opening',lesson:'We say it in every rakah of salah. It is a conversation with Allah: we praise Him and ask Him to guide us.',a:[
+  ['بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ','In the name of Allah, the Most Kind, the Most Merciful.'],
+  ['الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ','All praise is for Allah, Lord of all the worlds.'],
+  ['الرَّحْمَٰنِ الرَّحِيمِ','The Most Kind, the Most Merciful.'],
+  ['مَالِكِ يَوْمِ الدِّينِ','Master of the Day of Judgement.'],
+  ['إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ','You alone we worship, and You alone we ask for help.'],
+  ['اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ','Guide us to the straight path,'],
+  ['صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ','the path of those You have blessed, not of those who earned anger, nor of those who went astray.']]},
+ {id:'ikhlas',name:'Al-Ikhlas',ar:'الإخلاص',m:'Sincerity',lesson:'Allah is One and there is nothing like Him. The Prophet ﷺ said this surah is equal to a third of the Quran.',a:[
+  ['قُلْ هُوَ اللَّهُ أَحَدٌ','Say: He is Allah, the One.'],
+  ['اللَّهُ الصَّمَدُ','Allah, whom everyone needs, and who needs no one.'],
+  ['لَمْ يَلِدْ وَلَمْ يُولَدْ','He has no children and no parents.'],
+  ['وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ','And there is nothing at all like Him.']]},
+ {id:'falaq',name:'Al-Falaq',ar:'الفلق',m:'The Daybreak',lesson:'We ask Allah to keep us safe from every harm. Read it in the morning, evening and before sleep.',a:[
+  ['قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ','Say: I seek protection with the Lord of the daybreak,'],
+  ['مِن شَرِّ مَا خَلَقَ','from the harm of what He created,'],
+  ['وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ','from the harm of the dark night when it spreads,'],
+  ['وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ','from the harm of those who blow on knots,'],
+  ['وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ','and from the harm of a jealous person when they are jealous.']]},
+ {id:'nas',name:'An-Nas',ar:'الناس',m:'Mankind',lesson:'Allah protects us from bad whispers that tell us to do wrong. When you feel a bad thought, remember Allah.',a:[
+  ['قُلْ أَعُوذُ بِرَبِّ النَّاسِ','Say: I seek protection with the Lord of people,'],
+  ['مَلِكِ النَّاسِ','the King of people,'],
+  ['إِلَٰهِ النَّاسِ','the God of people,'],
+  ['مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ','from the harm of the sneaky whisperer who hides away,'],
+  ['الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ','who whispers into the hearts of people,'],
+  ['مِنَ الْجِنَّةِ وَالنَّاسِ','from among jinn and people.']]},
+ {id:'kawthar',name:'Al-Kawthar',ar:'الكوثر',m:'Abundance',lesson:'The shortest surah! Allah gave the Prophet ﷺ so much good, so we thank Allah by praying to Him.',a:[
+  ['إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ','We have given you so much good (Al-Kawthar).'],
+  ['فَصَلِّ لِرَبِّكَ وَانْحَرْ','So pray to your Lord and make a sacrifice.'],
+  ['إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ','Surely the one who hates you is the one cut off from good.']]},
+ {id:'asr',name:'Al-Asr',ar:'العصر',m:'Time',lesson:'Time is precious! The winners are those who believe, do good, and remind each other of truth and patience.',a:[
+  ['وَالْعَصْرِ','By time,'],
+  ['إِنَّ الْإِنسَانَ لَفِي خُسْرٍ','people are surely losing,'],
+  ['إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ','except those who believe, do good deeds, and remind each other of the truth and of being patient.']]},
+ {id:'nasr',name:'An-Nasr',ar:'النصر',m:'The Help',lesson:'When good things happen, we say SubhanAllah, thank Allah and ask Him to forgive us.',a:[
+  ['إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ','When the help of Allah and the victory come,'],
+  ['وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللَّهِ أَفْوَاجًا','and you see people entering Allah’s religion in crowds,'],
+  ['فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ ۚ إِنَّهُ كَانَ تَوَّابًا','then praise your Lord and ask His forgiveness. He always accepts those who turn back to Him.']]},
+ {id:'kafirun',name:'Al-Kafirun',ar:'الكافرون',m:'The Disbelievers',lesson:'We worship only Allah, and we stay true to our deen while being fair to everyone.',a:[
+  ['قُلْ يَا أَيُّهَا الْكَافِرُونَ','Say: O you who disbelieve,'],
+  ['لَا أَعْبُدُ مَا تَعْبُدُونَ','I do not worship what you worship,'],
+  ['وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ','and you do not worship what I worship,'],
+  ['وَلَا أَنَا عَابِدٌ مَّا عَبَدتُّمْ','and I will not worship what you worship,'],
+  ['وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ','and you will not worship what I worship.'],
+  ['لَكُمْ دِينُكُمْ وَلِيَ دِينِ','You have your religion, and I have mine.']]},
+ {id:'quraysh',name:'Quraysh',ar:'قريش',m:'Quraysh',lesson:'Allah gives us food and keeps us safe, so we thank Him by worshipping Him.',a:[
+  ['لِإِيلَافِ قُرَيْشٍ','For the safety of the Quraysh,'],
+  ['إِيلَافِهِمْ رِحْلَةَ الشِّتَاءِ وَالصَّيْفِ','their safe journeys in winter and summer,'],
+  ['فَلْيَعْبُدُوا رَبَّ هَٰذَا الْبَيْتِ','let them worship the Lord of this House (the Kabah),'],
+  ['الَّذِي أَطْعَمَهُم مِّن جُوعٍ وَآمَنَهُم مِّنْ خَوْفٍ','who fed them when they were hungry and kept them safe from fear.']]}
+];
+const LESSONS=[
+ {id:'salam',t:'Spread salam',x:'The Prophet ﷺ told us to spread salam between us, and that it grows love in our hearts.',src:'Muslim',job:'Say “Assalamu alaikum” to 5 people today.'},
+ {id:'smile',t:'A smile is charity',x:'Smiling at your brother or sister is a sadaqah (a good deed like giving charity). It is free and it makes people happy!',src:'Tirmidhi',job:'Smile at everyone you meet at breakfast.'},
+ {id:'animals',t:'Be kind to animals',x:'A man once gave water to a very thirsty dog, and Allah forgave him because of his kindness.',src:'Bukhari',job:'Put out water for birds or help feed a pet.'},
+ {id:'clean',t:'Cleanliness is part of faith',x:'The Prophet ﷺ said that being clean is half of iman. Allah loves those who keep themselves pure.',src:'Muslim',job:'Tidy your room without being asked.'},
+ {id:'parents',t:'Be gentle with parents',x:'Allah tells us in the Quran not to even say “uff” to our parents, and to speak to them kindly.',src:'Quran 17:23',job:'Help your mum or dad with one job today.'},
+ {id:'truth',t:'Always tell the truth',x:'Being truthful leads to goodness, and goodness leads to Jannah.',src:'Bukhari & Muslim',job:'Be honest all day, even when it is hard.'},
+ {id:'right',t:'Eat with your right hand',x:'The Prophet ﷺ taught a boy: say Bismillah, eat with your right hand, and eat from what is in front of you.',src:'Bukhari & Muslim',job:'Remember all three at dinner tonight.'},
+ {id:'waste',t:'Don’t waste',x:'Allah says: eat and drink, but do not waste. He does not love those who waste.',src:'Quran 7:31',job:'Finish your plate and turn off lights you are not using.'},
+ {id:'help',t:'Helpers are helped',x:'Allah helps a person as long as that person is helping others.',src:'Muslim',job:'Help a friend, brother or sister with something.'},
+ {id:'thanks',t:'Say thank you',x:'Whoever does not thank people has not thanked Allah.',src:'Abu Dawud & Tirmidhi',job:'Say “JazakAllahu khayran” to 3 people.'},
+ {id:'anger',t:'Stay calm',x:'A man asked the Prophet ﷺ for advice, and he said again and again: “Don’t get angry.”',src:'Bukhari',job:'If you feel angry, say “A‘udhu billahi minash-shaytanir-rajim” and sit down.'},
+ {id:'tree',t:'Plant something good',x:'If a Muslim plants a tree and a bird, a person or an animal eats from it, it counts as charity for them.',src:'Bukhari & Muslim',job:'Water a plant or plant a seed.'},
+ {id:'pillars',t:'The 5 pillars',x:'Islam is built on five: Shahadah, Salah, Zakah, fasting in Ramadan, and Hajj.',src:'Bukhari & Muslim',job:'Say all five pillars to someone in your family.'}
+];
+const LETTERS=[['ا','Alif'],['ب','Ba'],['ت','Ta'],['ث','Tha'],['ج','Jim'],['ح','Ḥa'],['خ','Kha'],['د','Dal'],['ذ','Dhal'],['ر','Ra'],['ز','Zay'],['س','Sin'],['ش','Shin'],['ص','Ṣad'],['ض','Ḍad'],['ط','Ṭa'],['ظ','Ẓa'],['ع','‘Ayn'],['غ','Ghayn'],['ف','Fa'],['ق','Qaf'],['ك','Kaf'],['ل','Lam'],['م','Mim'],['ن','Nun'],['ه','Ha'],['و','Waw'],['ي','Ya']];
+const DEEDS=[['fajr','Fajr'],['dhuhr','Dhuhr'],['asr','Asr'],['maghrib','Maghrib'],['isha','Isha'],['quran','Read Quran'],['help','Helped someone'],['salam','Said salam']];
+const LEVELS=[[1,'Little','ages 3–5'],[2,'Junior','ages 6–8'],[3,'Senior','ages 9–12']];
+const LV={eat:1,sneeze:1,wcout:1,learn:1,sleep:1,parents:2,masjid:2,out:2,wake:2,wc:2,good:3,ate:3,clothes:3,fatimah:2,
+ fatiha:1,ikhlas:1,kawthar:1,nas:2,falaq:2,asr:2,nasr:2,kafirun:3,quraysh:3};
+const BADGES=[[5,'First light','#ffc83d'],[20,'Little lantern','#ff6b4f'],[50,'Crescent moon','#2bb39a'],[100,'Bright star','#7b6cf0'],[200,'Quran garden','#2bb39a'],[365,'Noor champion','#ff6b4f']];
+const STAR='<path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/>';
+const QUIZ_DAILY=15;
+const AUD=window.AUD||{};
+const HISN=['clothes','wc','wcout','ate','eat','sneeze'];
+const SEQ={quls:['s_ikhlas','s_falaq','s_nas']};
+const CREDIT={s_fatiha:'Recitation: Sa‘ad Al-Ghamdi',s_asr:'Recitation: Sa‘ad Al-Ghamdi',s_quraysh:'Recitation: Sa‘ad Al-Ghamdi',s_kawthar:'Recitation: Sa‘ad Al-Ghamdi',s_kafirun:'Recitation: Sa‘ad Al-Ghamdi',s_nasr:'Recitation: Sa‘ad Al-Ghamdi',learn:'Recitation: Mishary Rashid Alafasy',parents:'Recitation: Mishary Rashid Alafasy',quls:'Recitation: Sa‘ad Al-Ghamdi',good:'Recitation: Mishary Rashid Alafasy',kursi:'Recitation: Mishary Rashid Alafasy',s_ikhlas:'Recitation: Sa‘ad Al-Ghamdi',s_falaq:'Recitation: Sa‘ad Al-Ghamdi',s_nas:'Recitation: Sa‘ad Al-Ghamdi'};
+const audBtns=(id,note)=>(AUD[id]||SEQ[id])?`<div class="aud"><button data-act="play" data-id="${id}" data-n="1" class="${playing===id+'1'?'on':''}">${playing===id+'1'?'■ Stop':'▶ Listen'}</button><button data-act="play" data-id="${id}" data-n="3" class="${playing===id+'3'?'on':''}" style="${playing===id+'3'?'':'background:var(--sky)'}">${playing===id+'3'?'■ Stop':'↻ Repeat 3×'}</button></div>
+    <p class="note" style="text-align:center;margin:6px 0 0">${note?esc(note)+' ':''}${esc(CREDIT[id]||(HISN.includes(id)?'Audio: Hisn al-Muslim recording, hisnmuslim.com':'Audio: Hisn al-Muslim audio'))}</p>`:'';
+const AUDNOTE_X={learn:'Starts from “wa qul” (and say:), part of Quran 20:114.',parents:'Starts from “wa qul” (and say:), part of Quran 17:24.',good:'Part of Quran 2:201.',fatimah:'Says each phrase once. Count the rest yourself.',sleep:'',quls:'Plays Al-Ikhlas, Al-Falaq and An-Nas.'};
+const AUDNOTE={"eat": "Includes the Prophet’s ﷺ teaching about saying Bismillah, and what to say if you forget.", "sneeze": "Alhamdulillah, then Yarhamukallah, then the reply: Yahdikumullahu wa yuslihu balakum."};
+const player=new Audio();player.preload='auto';player.setAttribute('playsinline','');
+const urls={};
+function audURL(id){if(urls[id])return urls[id];try{const b=atob(AUD[id].split(',')[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);urls[id]=URL.createObjectURL(new Blob([u],{type:'audio/mpeg'}))}catch(e){urls[id]=AUD[id]}return urls[id]}
+player.onerror=()=>{if(playing){playing=null;render();toast('Could not play this audio here.')}};let playing=null,left=0;
+function stopAudio(){player.pause();player.onended=null;playing=null}
+function playDua(id,n){
+  if(playing===id+n){stopAudio();render();return}
+  stopAudio();playing=id+n;const list=SEQ[id]||[id];let k=0;left=n*list.length;player.src=audURL(list[0]);
+  player.onended=()=>{left--;if(left>0){k=(k+1)%list.length;setTimeout(()=>{if(playing===id+n){player.src=audURL(list[k]);player.play().catch(()=>{})}},700)}else{playing=null;render()}};
+  player.play().catch(e=>{playing=null;render();
+    toast(e&&e.name==='NotAllowedError'?'Sound is blocked here. Open the app in its own tab.':'Could not play. Try Chrome or Safari.')});
+  render();
+}
+
+const KEY='noorKids.v2',OLD='noorKids.v1';
+const now=new Date(),pad=x=>String(x).padStart(2,'0');
+const dk=x=>x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate());
+const today=dk(now);
+const dayNo=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5);
+const newKid=(name,lvl)=>({id:'k'+Date.now().toString(36),name,lvl,stars:0,said:{},known:{},ayah:{},hifz:{},mission:{},deeds:{},letters:{},quiz:{},adhkar:{},names:{},days:[]});
+let R={cur:null,kids:[]},ui={tab:'today',open:null,quiz:null,add:false,lvl:2};
+const K=()=>R.kids.find(k=>k.id===R.cur);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';').replace(/ﷺ/g,'<span class="ar" style="line-height:1;font-size:1.15em">ﷺ</span>');
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.random()*a.length|0];
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify(R))}catch(e){}}
+function load(){
+  try{
+    const v=JSON.parse(localStorage.getItem(KEY));
+    if(v&&v.kids){R=v;return}
+    const o=JSON.parse(localStorage.getItem(OLD));
+    if(o&&(o.name||o.stars)){const k={...newKid(o.name||'My child',2),...o};delete k.name;k.name=o.name||'My child';R={cur:k.id,kids:[k]};save()}
+  }catch(e){}
+}
+
+const ADHKAR=[
+ {id:'mulk',w:'b',lvl:1,n:1,t:'Start the day / evening',
+  arM:'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ',arE:'أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ',
+  trM:'Asbahna wa asbahal-mulku lillah, wal-hamdu lillah',trE:'Amsayna wa amsal-mulku lillah, wal-hamdu lillah',
+  enM:'We have reached the morning, and the whole kingdom belongs to Allah. All praise is for Allah.',enE:'We have reached the evening, and the whole kingdom belongs to Allah. All praise is for Allah.',src:'Muslim'},
+ {id:'bika',w:'b',lvl:2,n:1,t:'By You, O Allah',
+  arM:'اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ',arE:'اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ',
+  trM:'Allahumma bika asbahna, wa bika amsayna, wa bika nahya, wa bika namutu, wa ilaykan-nushur',trE:'Allahumma bika amsayna, wa bika asbahna, wa bika nahya, wa bika namutu, wa ilaykal-masir',
+  enM:'O Allah, by You we reach the morning and the evening, by You we live and die, and to You we will rise.',enE:'O Allah, by You we reach the evening and the morning, by You we live and die, and to You we all return.',src:'Tirmidhi'},
+ {id:'kursi',w:'b',lvl:2,n:1,t:'Ayat al-Kursi',
+  ar:'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ',
+  tr:'Allahu la ilaha illa Huwal-Hayyul-Qayyum, la ta’khudhuhu sinatun wa la nawm, lahu ma fis-samawati wa ma fil-ard, man dhal-ladhi yashfa‘u ‘indahu illa bi-idhnih, ya‘lamu ma bayna aydihim wa ma khalfahum, wa la yuhituna bi-shay’in min ‘ilmihi illa bima sha’, wasi‘a kursiyyuhus-samawati wal-ard, wa la ya’uduhu hifzuhuma, wa Huwal-‘Aliyyul-‘Azim',
+  en:'Allah: there is no god but Him, the Ever-Living who looks after everything. He never gets sleepy or sleeps. Everything in the skies and the earth is His. His Kursi is bigger than the skies and the earth, and looking after them never tires Him. He is the Most High, the Greatest.',src:'Quran 2:255 · Nasa’i'},
+ {id:'quls',w:'b',lvl:1,n:3,t:'The 3 protecting surahs',
+  ar:'الإخلاص · الفلق · الناس',tr:'Qul huwallahu ahad · Qul a‘udhu bi-rabbil-falaq · Qul a‘udhu bi-rabbin-nas',
+  en:'Read Surah Al-Ikhlas, Al-Falaq and An-Nas. Tap once each time you finish all three.',src:'Abu Dawud & Tirmidhi'},
+ {id:'bism',w:'b',lvl:2,n:3,t:'Protection from harm',
+  ar:'بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ',
+  tr:'Bismillahil-ladhi la yadurru ma‘a-smihi shay’un fil-ardi wa la fis-sama’i wa Huwas-Sami‘ul-‘Alim',
+  en:'In the name of Allah, with whose name nothing on earth or in the sky can harm, and He is the All-Hearing, the All-Knowing.',src:'Abu Dawud & Tirmidhi'},
+ {id:'radi',w:'b',lvl:1,n:3,t:'I am happy with Allah',
+  ar:'رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا',
+  tr:'Raditu billahi Rabba, wa bil-Islami dina, wa bi-Muhammadin ﷺ nabiyya',
+  en:'I am happy with Allah as my Lord, Islam as my religion and Muhammad ﷺ as my Prophet.',src:'Abu Dawud'},
+ {id:'kalimat',w:'e',lvl:1,n:3,t:'Evening protection',
+  ar:'أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ',
+  tr:'A‘udhu bi-kalimatillahit-tammati min sharri ma khalaq',
+  en:'I seek protection in Allah’s perfect words from the harm of everything He created.',src:'Muslim'},
+ {id:'hasbi',w:'b',lvl:2,n:7,t:'Allah is enough for me',ar:'حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ',tr:'Hasbiyallahu la ilaha illa Huwa, ‘alayhi tawakkaltu wa Huwa Rabbul-‘arshil-‘azim',en:'Allah is enough for me. There is no god but Him. I trust in Him, and He is the Lord of the Mighty Throne.',src:'Quran 9:129 · Abu Dawud'},
+ {id:'tahlil',w:'b',lvl:2,n:10,t:'La ilaha illallah',ar:'لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ',tr:'La ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamd, wa Huwa ‘ala kulli shay’in qadir',en:'There is no god but Allah alone, with no partner. His is the kingdom and all praise, and He has power over everything.',src:'Bukhari & Muslim'},
+ {id:'sayyid',w:'b',lvl:3,n:1,t:'Sayyid al-Istighfar, the best way to say sorry',ar:'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي، فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ',tr:'Allahumma Anta Rabbi la ilaha illa Ant, khalaqtani wa ana ‘abduk, wa ana ‘ala ‘ahdika wa wa‘dika mastata‘t, a‘udhu bika min sharri ma sana‘t, abu’u laka bi-ni‘matika ‘alayya, wa abu’u bi-dhanbi, faghfir li fa-innahu la yaghfirudh-dhunuba illa Ant',en:'O Allah, You are my Lord, there is no god but You. You created me and I am Your servant, and I keep my promise to You as much as I can. I seek Your protection from the wrong I have done. I admit Your blessings on me and I admit my sins, so forgive me, for no one forgives sins except You.',src:'Bukhari'},
+ {id:'subhan',w:'b',lvl:1,n:100,t:'SubhanAllah wa bihamdih',
+  ar:'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ',tr:'Subhanallahi wa bihamdih',
+  en:'Glory be to Allah, and all praise is His. The Sunnah is 100 times; little ones can start with 10.',src:'Muslim'}
+
+ ,{id:'astg',w:'s',lvl:1,n:3,t:'Ask forgiveness',ar:'أَسْتَغْفِرُ اللَّهَ',tr:'Astaghfirullah',en:'I ask Allah to forgive me.',src:'Muslim'},
+ {id:'salam',w:'s',lvl:2,n:1,t:'Allah is Peace',ar:'اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ',tr:'Allahumma Antas-Salam wa minkas-salam, tabarakta ya Dhal-Jalali wal-Ikram',en:'O Allah, You are Peace and peace comes from You. Blessed are You, O Owner of majesty and honour.',src:'Muslim'},
+ {id:'s33',w:'s',lvl:1,n:33,t:'SubhanAllah',ar:'سُبْحَانَ اللَّهِ',tr:'SubhanAllah',en:'Glory be to Allah.',src:'Muslim'},
+ {id:'h33',w:'s',lvl:1,n:33,t:'Alhamdulillah',ar:'الْحَمْدُ لِلَّهِ',tr:'Alhamdulillah',en:'All praise is for Allah.',src:'Muslim'},
+ {id:'a33',w:'s',lvl:1,n:33,t:'Allahu akbar',ar:'اللَّهُ أَكْبَرُ',tr:'Allahu akbar',en:'Allah is the Greatest.',src:'Muslim'},
+ {id:'tahlil_s',w:'s',lvl:2,n:1,t:'Complete the 100',ar:'لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ',tr:'La ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamd, wa Huwa ‘ala kulli shay’in qadir',en:'There is no god but Allah alone, with no partner. His is the kingdom and all praise, and He has power over everything.',src:'Muslim'}
+];
+const hourNow=now.getHours();
+const adhSet=s=>ADHKAR.filter(a=>((a.w==='b'&&s!=='s')||a.w===s||(a.id==='kursi'&&s==='s'))&&a.lvl<=K().lvl).sort((a,b)=>s==='s'?(a.id==='kursi')-(b.id==='kursi'):0);
+const adhKey=s=>today+s;
+const adhGot=s=>{const k=K();k.adhkar=k.adhkar||{};return k.adhkar[adhKey(s)]||(k.adhkar[adhKey(s)]={})};
+const adhNeed=a=>a.id==='subhan'&&K().lvl===1?10:a.n;
+const adhDone=s=>adhSet(s).every(a=>(adhGot(s)[a.id]||0)>=adhNeed(a));
+function adhkarView(s){
+  const got=adhGot(s),list=adhSet(s),done=list.filter(a=>(got[a.id]||0)>=adhNeed(a)).length,M=s==='m',P=s==='s';
+  return `<button class="back" data-open="">← My dua book</button>
+   <div class="card" style="background:${P?'var(--mint)':M?'#ffc83d':'var(--sky)'};color:${M?'#2a1f5c':'#fff'};border:0">
+    <h2 style="font-size:30px">${P?'After salah adhkar':M?'Morning adhkar':'Evening adhkar'}</h2>
+    <p style="margin:4px 0 0">${P?'Say them after each fard prayer, in this order.':M?'Say them after Fajr, before the sun gets high.':'Say them after Asr, before or after Maghrib.'} ${done} of ${list.length} done. Finish all for +5 stars.</p>
+    <div class="bar" style="background:#ffffff55"><i style="width:${Math.round(done/list.length*100)}%;background:${M?'#ff6b4f':'#ffc83d'}"></i></div></div>`+
+   list.map(a=>{const c=got[a.id]||0,need=adhNeed(a),ok=c>=need;
+    return `<div class="card"><span class="tag">${need>1?need+' times':'Once'}</span>
+     <h3 style="font-size:22px;margin:10px 0 0">${esc(a.t)}</h3>
+     <p class="ar" style="font-size:${a.ar&&a.ar.length>120?'24':'28'}px;text-align:center;margin:8px 0 4px">${a.ar||(M?a.arM:a.arE)}</p>
+     <p class="tr">${esc(a.tr||(M?a.trM:a.trE))}</p>
+     <p class="mean" style="font-size:17px">${esc(a.en||(M?a.enM:a.enE))}</p>
+     <p class="src">${esc(a.src)}</p>
+     ${audBtns(a.id,AUDNOTE_X[a.id])}
+     <button class="go ${ok?'done':''}" data-act="dhikr" data-s="${s}" data-id="${a.id}">${ok?'Done ✓':need>1?`Tap after each one · ${c} / ${need}`:'I said it'}</button></div>`}).join('');
+}
+function adhkarCard(){
+  const s=hourNow<14?'m':'e',list=adhSet(s),got=adhGot(s),done=list.filter(a=>(got[a.id]||0)>=adhNeed(a)).length,M=s==='m';
+  return `<div class="card" style="background:${M?'#ffc83d':'var(--sky)'};color:${M?'#2a1f5c':'#fff'};border:0">
+   <span class="tag" style="background:#fff">${M?'This morning':'This evening'}</span>
+   <h3 style="font-size:26px;margin:10px 0 4px">${M?'Morning adhkar':'Evening adhkar'}</h3>
+   <p style="margin:0">${done===list.length?'All done. Allah is protecting you! MashaAllah':`${done} of ${list.length} done. Allah protects those who remember Him.`}</p>
+   <button class="go ${done===list.length?'done':''}" data-tab="duas" data-open="${s==='m'?'am':'ae'}" style="${done===list.length?'':'background:'+(M?'var(--sky)':'var(--coral)')}">${done===list.length?'See my adhkar':'Say my adhkar'}</button></div>`;
+}
+const NAMES=[
+['الرَّحْمَٰنُ','Ar-Rahman','The Most Kind, whose mercy is for everyone'],
+['الرَّحِيمُ','Ar-Rahim','The Most Merciful, especially to the believers'],
+['الْمَلِكُ','Al-Malik','The King of everything'],
+['الْقُدُّوسُ','Al-Quddus','The Most Pure, with no faults at all'],
+['السَّلَامُ','As-Salam','The Source of Peace'],
+['الْمُؤْمِنُ','Al-Mu’min','The Giver of safety and faith'],
+['الْمُهَيْمِنُ','Al-Muhaymin','The Guardian who watches over all'],
+['الْعَزِيزُ','Al-‘Aziz','The Almighty, who can never be beaten'],
+['الْجَبَّارُ','Al-Jabbar','The Compeller, who also mends broken hearts'],
+['الْمُتَكَبِّرُ','Al-Mutakabbir','The Supreme in greatness'],
+['الْخَالِقُ','Al-Khaliq','The Creator'],
+['الْبَارِئُ','Al-Bari’','The Maker, who brings things into being'],
+['الْمُصَوِّرُ','Al-Musawwir','The Shaper, who gives everything its form'],
+['الْغَفَّارُ','Al-Ghaffar','The One who forgives again and again'],
+['الْقَهَّارُ','Al-Qahhar','The All-Powerful over everything'],
+['الْوَهَّابُ','Al-Wahhab','The Giver of gifts'],
+['الرَّزَّاقُ','Ar-Razzaq','The Provider of food and all we need'],
+['الْفَتَّاحُ','Al-Fattah','The Opener of good doors'],
+['الْعَلِيمُ','Al-‘Alim','The All-Knowing'],
+['الْقَابِضُ','Al-Qabid','The One who holds back'],
+['الْبَاسِطُ','Al-Basit','The One who gives generously'],
+['الْخَافِضُ','Al-Khafid','The One who lowers'],
+['الرَّافِعُ','Ar-Rafi‘','The One who raises up'],
+['الْمُعِزُّ','Al-Mu‘izz','The Giver of honour'],
+['الْمُذِلُّ','Al-Mudhill','The One who humbles the proud'],
+['السَّمِيعُ','As-Sami‘','The All-Hearing'],
+['الْبَصِيرُ','Al-Basir','The All-Seeing'],
+['الْحَكَمُ','Al-Hakam','The Judge'],
+['الْعَدْلُ','Al-‘Adl','The Most Fair'],
+['اللَّطِيفُ','Al-Latif','The Most Gentle, who knows the smallest things'],
+['الْخَبِيرُ','Al-Khabir','The All-Aware'],
+['الْحَلِيمُ','Al-Halim','The Most Patient'],
+['الْعَظِيمُ','Al-‘Azim','The Magnificent'],
+['الْغَفُورُ','Al-Ghafur','The All-Forgiving'],
+['الشَّكُورُ','Ash-Shakur','The Most Appreciative, who rewards every good deed'],
+['الْعَلِيُّ','Al-‘Aliyy','The Most High'],
+['الْكَبِيرُ','Al-Kabir','The Most Great'],
+['الْحَفِيظُ','Al-Hafiz','The Protector who keeps us safe'],
+['الْمُقِيتُ','Al-Muqit','The Nourisher of all creatures'],
+['الْحَسِيبُ','Al-Hasib','The One who is enough for us'],
+['الْجَلِيلُ','Al-Jalil','The Majestic'],
+['الْكَرِيمُ','Al-Karim','The Most Generous'],
+['الرَّقِيبُ','Ar-Raqib','The Ever-Watchful'],
+['الْمُجِيبُ','Al-Mujib','The One who answers duas'],
+['الْوَاسِعُ','Al-Wasi‘','The All-Encompassing, whose mercy is vast'],
+['الْحَكِيمُ','Al-Hakim','The All-Wise'],
+['الْوَدُودُ','Al-Wadud','The Most Loving'],
+['الْمَجِيدُ','Al-Majid','The Most Glorious'],
+['الْبَاعِثُ','Al-Ba‘ith','The One who brings everyone back to life'],
+['الشَّهِيدُ','Ash-Shahid','The Witness of everything'],
+['الْحَقُّ','Al-Haqq','The Truth'],
+['الْوَكِيلُ','Al-Wakil','The One we trust with everything'],
+['الْقَوِيُّ','Al-Qawiyy','The All-Strong'],
+['الْمَتِينُ','Al-Matin','The Firm, who never tires'],
+['الْوَلِيُّ','Al-Waliyy','The Protecting Friend'],
+['الْحَمِيدُ','Al-Hamid','The Praiseworthy'],
+['الْمُحْصِي','Al-Muhsi','The One who counts everything'],
+['الْمُبْدِئُ','Al-Mubdi’','The One who starts creation'],
+['الْمُعِيدُ','Al-Mu‘id','The One who brings it back again'],
+['الْمُحْيِي','Al-Muhyi','The Giver of life'],
+['الْمُمِيتُ','Al-Mumit','The One who decides when life ends'],
+['الْحَيُّ','Al-Hayy','The Ever-Living'],
+['الْقَيُّومُ','Al-Qayyum','The One who takes care of everything'],
+['الْوَاجِدُ','Al-Wajid','The One who has everything and lacks nothing'],
+['الْمَاجِدُ','Al-Majid','The Most Noble'],
+['الْوَاحِدُ','Al-Wahid','The One'],
+['الْأَحَدُ','Al-Ahad','The One and Only'],
+['الصَّمَدُ','As-Samad','The One everyone needs, who needs no one'],
+['الْقَادِرُ','Al-Qadir','The All-Able'],
+['الْمُقْتَدِرُ','Al-Muqtadir','The All-Powerful'],
+['الْمُقَدِّمُ','Al-Muqaddim','The One who brings forward'],
+['الْمُؤَخِّرُ','Al-Mu’akhkhir','The One who puts back'],
+['الْأَوَّلُ','Al-Awwal','The First, before everything'],
+['الْآخِرُ','Al-Akhir','The Last, after everything'],
+['الظَّاهِرُ','Az-Zahir','The Most High above all'],
+['الْبَاطِنُ','Al-Batin','The Most Near, who knows what is hidden'],
+['الْوَالِي','Al-Wali','The Ruler of all things'],
+['الْمُتَعَالِي','Al-Muta‘ali','The Most Exalted'],
+['الْبَرُّ','Al-Barr','The Source of all goodness'],
+['التَّوَّابُ','At-Tawwab','The One who always accepts our sorry'],
+['الْمُنْتَقِمُ','Al-Muntaqim','The One who brings justice to wrongdoers'],
+['الْعَفُوُّ','Al-‘Afuww','The Pardoner, who wipes away sins'],
+['الرَّءُوفُ','Ar-Ra’uf','The Most Compassionate'],
+['مَالِكُ الْمُلْكِ','Malik al-Mulk','The Owner of all kingdoms'],
+['ذُو الْجَلَالِ وَالْإِكْرَامِ','Dhul-Jalali wal-Ikram','The Lord of majesty and generosity'],
+['الْمُقْسِطُ','Al-Muqsit','The Fair and Just'],
+['الْجَامِعُ','Al-Jami‘','The Gatherer'],
+['الْغَنِيُّ','Al-Ghaniyy','The Rich, who needs nothing'],
+['الْمُغْنِي','Al-Mughni','The Enricher'],
+['الْمَانِعُ','Al-Mani‘','The Preventer of harm'],
+['الضَّارُّ','Ad-Darr','The One without whose will nothing can harm'],
+['النَّافِعُ','An-Nafi‘','The Giver of benefit'],
+['النُّورُ','An-Nur','The Light'],
+['الْهَادِي','Al-Hadi','The Guide'],
+['الْبَدِيعُ','Al-Badi‘','The Wonderful Originator'],
+['الْبَاقِي','Al-Baqi','The Everlasting'],
+['الْوَارِثُ','Al-Warith','The Inheritor of all'],
+['الرَّشِيدُ','Ar-Rashid','The Guide to the right way'],
+['الصَّبُورُ','As-Sabur','The Most Patient']
+];
+const NAMES_ML=["എല്ലാവരോടും അളവറ്റ കരുണയുള്ളവൻ", "വിശ്വാസികളോട് ഏറെ കരുണ ചെയ്യുന്നവൻ", "എല്ലാറ്റിന്റെയും രാജാവ്", "പരിശുദ്ധൻ, ഒരു കുറവുമില്ലാത്തവൻ", "സമാധാനത്തിന്റെ ഉറവിടം", "നിർഭയത്വവും വിശ്വാസവും നൽകുന്നവൻ", "എല്ലാറ്റിനെയും കാത്തുസൂക്ഷിക്കുന്നവൻ", "പ്രതാപശാലി, ആർക്കും തോൽപ്പിക്കാനാവാത്തവൻ", "അടക്കി ഭരിക്കുന്നവൻ, തകർന്ന ഹൃദയങ്ങളെ ചേർത്തുവെക്കുന്നവൻ", "മഹത്വത്തിൽ ഏറ്റവും ഉന്നതൻ", "സ്രഷ്ടാവ്", "ഇല്ലായ്മയിൽ നിന്ന് ഉണ്ടാക്കുന്നവൻ", "എല്ലാറ്റിനും രൂപം നൽകുന്നവൻ", "വീണ്ടും വീണ്ടും പൊറുക്കുന്നവൻ", "എല്ലാറ്റിനെയും അടക്കിവാഴുന്നവൻ", "ധാരാളം സമ്മാനങ്ങൾ നൽകുന്നവൻ", "ഭക്ഷണവും ആവശ്യമുള്ളതെല്ലാം നൽകുന്നവൻ", "നന്മയുടെ വാതിലുകൾ തുറക്കുന്നവൻ", "എല്ലാം അറിയുന്നവൻ", "പിടിച്ചുവെക്കുന്നവൻ", "വിശാലമായി നൽകുന്നവൻ", "താഴ്ത്തുന്നവൻ", "ഉയർത്തുന്നവൻ", "പ്രതാപം നൽകുന്നവൻ", "അഹങ്കാരികളെ താഴ്ത്തുന്നവൻ", "എല്ലാം കേൾക്കുന്നവൻ", "എല്ലാം കാണുന്നവൻ", "വിധികർത്താവ്", "ഏറ്റവും നീതിമാൻ", "ഏറ്റവും സൗമ്യൻ, ചെറിയ കാര്യങ്ങൾ പോലും അറിയുന്നവൻ", "എല്ലാം സൂക്ഷ്മമായി അറിയുന്നവൻ", "ഏറെ സഹനമുള്ളവൻ", "അതിമഹാൻ", "ഏറെ പൊറുക്കുന്നവൻ", "ഓരോ നന്മയ്ക്കും നന്നായി പ്രതിഫലം നൽകുന്നവൻ", "അത്യുന്നതൻ", "ഏറ്റവും വലിയവൻ", "നമ്മെ കാത്തുരക്ഷിക്കുന്നവൻ", "എല്ലാ സൃഷ്ടികൾക്കും ആഹാരം നൽകുന്നവൻ", "നമുക്ക് മതിയായവൻ", "മഹിമയുള്ളവൻ", "അത്യുദാരൻ", "സദാ നിരീക്ഷിക്കുന്നവൻ", "പ്രാർത്ഥനകൾക്ക് ഉത്തരം നൽകുന്നവൻ", "വിശാലമായ കാരുണ്യമുള്ളവൻ", "അഗാധജ്ഞാനിയായ യുക്തിമാൻ", "ഏറ്റവും സ്നേഹിക്കുന്നവൻ", "ഏറ്റവും മഹത്വമുള്ളവൻ", "എല്ലാവരെയും വീണ്ടും ജീവിപ്പിക്കുന്നവൻ", "എല്ലാറ്റിനും സാക്ഷിയായവൻ", "സത്യം", "എല്ലാം ഭരമേൽപ്പിക്കാവുന്നവൻ", "ഏറ്റവും ശക്തൻ", "ദൃഢൻ, ഒരിക്കലും ക്ഷീണിക്കാത്തവൻ", "സംരക്ഷകനായ മിത്രം", "സ്തുത്യർഹൻ", "എല്ലാം എണ്ണിത്തിട്ടപ്പെടുത്തുന്നവൻ", "സൃഷ്ടി ആരംഭിക്കുന്നവൻ", "വീണ്ടും പുനഃസൃഷ്ടിക്കുന്നവൻ", "ജീവൻ നൽകുന്നവൻ", "മരണം നിശ്ചയിക്കുന്നവൻ", "എന്നെന്നും ജീവിച്ചിരിക്കുന്നവൻ", "എല്ലാറ്റിനെയും നിലനിർത്തി പരിപാലിക്കുന്നവൻ", "ഒന്നിനും കുറവില്ലാത്തവൻ", "ഏറ്റവും കുലീനൻ", "ഏകൻ", "ഏകനും അതുല്യനും", "എല്ലാവരും ആശ്രയിക്കുന്നവൻ, ആരെയും ആശ്രയിക്കാത്തവൻ", "എല്ലാറ്റിനും കഴിവുള്ളവൻ", "സർവ്വശക്തൻ", "മുന്നിലാക്കുന്നവൻ", "പിന്നിലാക്കുന്നവൻ", "എല്ലാറ്റിനും മുമ്പേ ഉള്ളവൻ", "എല്ലാറ്റിനും ശേഷവും ഉള്ളവൻ", "എല്ലാറ്റിനും മീതെയുള്ളവൻ", "ഏറ്റവും അടുത്തവൻ, മറഞ്ഞതെല്ലാം അറിയുന്നവൻ", "എല്ലാറ്റിന്റെയും ഭരണാധികാരി", "അത്യുന്നതൻ, എല്ലാറ്റിനും മേലെ ഉയർന്നവൻ", "എല്ലാ നന്മയുടെയും ഉറവിടം", "പശ്ചാത്താപം എപ്പോഴും സ്വീകരിക്കുന്നവൻ", "അക്രമികളോട് നീതി നടപ്പാക്കുന്നവൻ", "പാപങ്ങൾ മായ്ച്ചുകളയുന്നവൻ", "അതിദയാലു", "എല്ലാ ആധിപത്യങ്ങളുടെയും ഉടമ", "മഹത്വത്തിന്റെയും ഔദാര്യത്തിന്റെയും ഉടമ", "നീതി പാലിക്കുന്നവൻ", "എല്ലാവരെയും ഒരുമിച്ചുകൂട്ടുന്നവൻ", "ഒന്നും ആവശ്യമില്ലാത്ത ധന്യൻ", "ധന്യരാക്കുന്നവൻ", "ദോഷം തടയുന്നവൻ", "അവന്റെ അനുമതിയില്ലാതെ ഒന്നും ഉപദ്രവിക്കാത്തവൻ", "ഉപകാരം നൽകുന്നവൻ", "പ്രകാശം", "നേർവഴി കാണിക്കുന്നവൻ", "അത്ഭുതകരമായി സൃഷ്ടിക്കുന്നവൻ", "എന്നെന്നും നിലനിൽക്കുന്നവൻ", "എല്ലാറ്റിന്റെയും അവകാശി", "ശരിയായ വഴിയിലേക്ക് നയിക്കുന്നവൻ", "ഏറ്റവും ക്ഷമയുള്ളവൻ"];
+const mine=arr=>arr.filter(x=>(LV[x.id]||1)<=K().lvl);
+const todayDua=()=>{const l=mine(DUAS);return l[dayNo%l.length]};
+const todayLesson=LESSONS[dayNo%LESSONS.length];
+
+function earn(n,msg,quiet){
+  const k=K();k.stars+=n;
+  if(!k.days.includes(today))k.days.push(today);
+  save();if(!quiet)toast('+'+n+' star'+(n>1?'s':'')+'! '+msg);
+}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),1800)}
+function streak(k){
+  const set=new Set(k.days);let n=0;const d=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  if(!set.has(dk(d)))d.setDate(d.getDate()-1);
+  while(set.has(dk(d))){n++;d.setDate(d.getDate()-1)}
+  return n;
+}
+
+const TABS=[
+ ['today','Today','<path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/>'],
+ ['duas','Duas','<path d="M7 20c-2-2-3-5-3-8l3-6 2 1-1 4 4-6 2 1-2 5 4-3 1 2-5 6v4z" fill="currentColor"/>'],
+ ['quran','Quran','<path d="M3 5c3-1 6-1 9 1v14c-3-2-6-2-9-1zM21 5c-3-1-6-1-9 1v14c3-2 6-2 9-1z" fill="currentColor"/>'],
+ ['lessons','Lessons','<path d="M12 2l3 7h6l-5 4 2 7-6-4-6 4 2-7-5-4h6z" fill="none" stroke="currentColor" stroke-width="2"/>'],
+ ['play','Play','<path d="M6 8h12a4 4 0 0 1 4 4v2a3 3 0 0 1-5 2l-2-2H9l-2 2a3 3 0 0 1-5-2v-2a4 4 0 0 1 4-4zM7 10v4M5 12h4" fill="none" stroke="currentColor" stroke-width="2"/>'],
+ ['me','Me','<circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21a8 8 0 0 1 16 0z" fill="currentColor"/>']
+];
+
+function duaCard(d,isToday){
+  const k=K(),said=isToday&&k.said[today]===d.id,known=k.known[d.id];
+  return `<div class="card">
+    <span class="tag">${isToday?'Dua of the day':'Dua'}</span>
+    <h2 style="font-size:24px;margin-top:10px">${esc(d.t)}</h2>
+    <p class="ar big">${d.ar}</p>
+    <p class="tr">${esc(d.tr)}</p>
+    <p class="mean">“${esc(d.en)}”</p>
+    <p class="src">${esc(d.src)}</p>
+    ${audBtns(d.id,AUDNOTE[d.id]||AUDNOTE_X[d.id])}
+    <div class="mission"><b>Tip:</b> ${esc(d.tip)}</div>
+    ${isToday?`<button class="go ${said?'done':''}" data-act="said" data-id="${d.id}">${said?'You said it today. MashaAllah!':'I said this dua today  +3'}</button>`:''}
+    <button class="go ${known?'done':''}" data-act="known" data-id="${d.id}" style="${isToday&&!known?'background:var(--sky)':''}">${known?'I know it by heart ✓':'I know it by heart  +5'}</button>
+  </div>`;
+}
+function lessonCard(l,isToday){
+  const done=(K().mission[today]||[]).includes(l.id);
+  return `<div class="card lesson">
+    <span class="tag">${isToday?'Today’s little lesson':'Lesson'}</span>
+    <h3>${esc(l.t)}</h3>
+    <p style="margin:0">${esc(l.x)}</p>
+    <p class="note" style="margin:6px 0 0">${esc(l.src)}</p>
+    <div class="mission"><b>Your mission:</b> ${esc(l.job)}</div>
+    <button class="go ${done?'done':''}" data-act="mission" data-id="${l.id}">${done?'Mission done. Well done!':'I did my mission  +2'}</button>
+  </div>`;
+}
+function levelPicker(cur,act){
+  return `<div class="lvl">${LEVELS.map(l=>`<button type="button" data-act="${act}" data-v="${l[0]}" aria-pressed="${cur===l[0]}">${l[1]}<br><small>${l[2]}</small></button>`).join('')}</div>`;
+}
+
+/* ---------- quiz ---------- */
+function makeQ(type){
+  const k=K();
+  if(type==='dua'){
+    const pool=mine(DUAS),d=pick(pool),others=shuffle(DUAS.filter(x=>x.id!==d.id&&x.ar!==d.ar)).slice(0,2);
+    const opts=shuffle([d,...others]);
+    return {p:`Which dua do we say: ${d.t.toLowerCase()}?`,opts:opts.map(o=>({ar:o.ar,t:o.tr})),ans:opts.indexOf(d)};
+  }
+  if(type==='ayah'){
+    const pool=mine(SURAHS).filter(s=>s.a.length>=3),s=pick(pool),i=Math.random()*(s.a.length-1)|0,right=s.a[i+1][0];
+    let wrong=s.a.map(a=>a[0]).filter((a,j)=>j!==i&&j!==i+1&&a!==right);
+    if(wrong.length<2)wrong=wrong.concat(SURAHS.filter(x=>x!==s).flatMap(x=>x.a.map(a=>a[0])));
+    const opts=shuffle([right,...shuffle([...new Set(wrong)]).slice(0,2)]);
+    return {p:`Surah ${s.name}: what comes next?`,show:s.a[i][0],opts:opts.map(o=>({ar:o})),ans:opts.indexOf(right)};
+  }
+  if(type==='letter'){
+    const L=pick(LETTERS),opts=shuffle([L,...shuffle(LETTERS.filter(x=>x!==L)).slice(0,2)]);
+    return {p:'What is this letter called?',show:L[0],big:1,opts:opts.map(o=>({t:o[1]})),ans:opts.indexOf(L)};
+  }
+  if(type==='names'){
+    const n=pick(NAMES),opts=shuffle([n,...shuffle(NAMES.filter(x=>x!==n)).slice(0,2)]);
+    return {p:`What does ${n[1]} mean?`,show:n[0],opts:opts.map(o=>({t:o[2]})),ans:opts.indexOf(n)};
+  }
+  const l=pick(LESSONS),others=shuffle(LESSONS.filter(x=>x!==l)).slice(0,2),opts=shuffle([l,...others]);
+  return {p:`“${l.x}” Which lesson is this?`,opts:opts.map(o=>({t:o.t})),ans:opts.indexOf(l)};
+}
+function startQuiz(type){
+  const qs=Array.from({length:5},()=>makeQ(type==='mix'?pick(['dua','ayah','letter','manners','names']):type));
+  ui.quiz={type,qs,i:0,score:0,picked:null};
+}
+function quizView(){
+  const q=ui.quiz,k=K();
+  if(q.i>=q.qs.length){
+    return `<div class="card" style="text-align:center"><span class="tag">Round finished</span>
+      <p class="big" style="font-size:64px;margin:10px 0 0">${q.score}/5</p>
+      <p class="mean">${q.score===5?'Perfect! MashaAllah!':q.score>=3?'Great job! Keep going!':'Good try! Practise and play again.'}</p>
+      <button class="go" data-act="qagain">Play again</button>
+      <button class="go" data-act="qexit" style="background:var(--sky)">Choose another game</button></div>`;
+  }
+  const c=q.qs[q.i];
+  return `<button class="back" data-act="qexit">← All games</button><div class="card">
+    <span class="tag">Question ${q.i+1} of 5</span>
+    <h3 style="font-size:22px;margin:12px 0 0;line-height:1.3">${esc(c.p)}</h3>
+    ${c.show?`<p class="ar" style="text-align:center;margin:8px 0 0;font-size:${c.big?'88px':'28px'};line-height:1.6">${c.show}</p>`:''}
+    <div class="opts">${c.opts.map((o,j)=>{
+      const cls=q.picked==null?'':j===c.ans?'right':j===q.picked?'wrong':'';
+      return `<button class="${cls}" data-act="qpick" data-i="${j}" ${q.picked!=null?'disabled':''}>${o.ar?`<span class="ar">${o.ar}</span>`:''}${o.t?esc(o.t):''}</button>`}).join('')}</div>
+    ${q.picked!=null?`<p class="mean">${q.picked===c.ans?'Correct! +1 star':'Not quite. The green one is right.'}</p><button class="go" data-act="qnext">${q.i===4?'See my score':'Next question'}</button>`:''}
+  </div>`;
+}
+
+/* ---------- views ---------- */
+const VIEWS={
+ setup(){
+  return `<div class="card"><span class="tag">Welcome to Noor Kids</span>
+   <h2 style="font-size:30px;margin:12px 0 6px">Who is learning today?</h2>
+   <p class="note" style="margin:0 0 12px">Parents: add each child with their age group. Duas and surahs are chosen to match.</p>
+   <form id="kidForm"><label for="kidName" style="font-weight:700">Child’s name</label>
+   <input class="field" id="kidName" maxlength="20" required autocomplete="off">
+   <p style="font-weight:700;margin:12px 0 0">Age group</p>${levelPicker(ui.lvl,'newlvl')}
+   <button class="go">Start learning, bismillah</button></form>
+   ${R.kids.length?'<button type="button" class="go" data-act="canceladd" style="background:var(--line);color:var(--ink)">Cancel</button>':''}</div>`;
+ },
+ today(){
+  const k=K(),d=k.deeds[today]||[],next=mine(SURAHS).find(s=>!k.hifz[s.id]);
+  const ni=dayNo%NAMES.length,nm=NAMES[ni],nk=(k.names||{})[ni];
+  return adhkarCard()+duaCard(todayDua(),true)+
+   `<div class="card" style="text-align:center"><span class="tag">Name of Allah for today</span>
+    <p class="ar" style="font-size:54px;margin:8px 0 0;line-height:1.6">${nm[0]}</p>
+    <p style="font-size:22px;font-weight:800;margin:0">${esc(nm[1])}</p>
+    <p class="mean" style="margin-top:2px">${esc(nm[2])}</p>
+    ${ui.ml&&ui.ml!=='en'?`<p class="ml" style="font-weight:600;margin:0 0 4px">${esc(NAMES_ML[ni])}</p>`:''}
+    <button class="go ${nk?'done':''}" data-act="name" data-i="${ni}">${nk?'I learned this name ✓':'I learned this name  +2'}</button>
+    <button class="go" data-tab="lessons" data-open="names" style="background:var(--sky)">See all 99 names</button></div>`+
+   `<div class="card"><span class="tag">My good deeds today</span>
+    <p class="note" style="margin:8px 0 0">Tap each one you did. +1 star each.</p>
+    <div class="deeds">${DEEDS.map(x=>`<button class="${d.includes(x[0])?'on':''}" data-act="deed" data-id="${x[0]}"><span class="dot ${d.includes(x[0])?'on':''}"></span>${x[1]}</button>`).join('')}</div></div>`+
+   lessonCard(todayLesson,true)+
+   (next?`<div class="card"><span class="tag">Quran goal</span><h3 style="font-size:24px;margin:10px 0 4px">Keep going with ${esc(next.name)}</h3>
+   <p class="ar" style="font-size:26px;text-align:center;margin:0">${next.ar}</p>
+   <button class="go" data-tab="quran" data-open="${next.id}" style="background:var(--mint)">Practise now</button></div>`:'');
+ },
+ duas(){
+  const k=K();
+  if(ui.open==='am'||ui.open==='ae'||ui.open==='as')return adhkarView(ui.open[1]);
+  if(ui.open){const d=DUAS.find(x=>x.id===ui.open);return `<button class="back" data-open="">← All duas</button>`+duaCard(d,d.id===todayDua().id)}
+  const row=d=>`<button data-open="${d.id}"><span class="dot ${k.known[d.id]?'on':''}"></span><span>${esc(d.t)}<small>${esc(d.tr.slice(0,34))}${d.tr.length>34?'…':''}</small></span><span class="ar">${d.ar.split(' ').slice(0,2).join(' ')}</span></button>`;
+  const more=DUAS.filter(d=>(LV[d.id]||1)>k.lvl);
+  return `<div class="sec"><h2>My dua book</h2><div class="games" style="margin-bottom:14px"><button data-open="am" style="background:#ffc83d;color:#2a1f5c;border:0">Morning adhkar<small style="color:#2a1f5c">${adhDone('m')?'Done today ✓':'After Fajr'}</small></button><button data-open="ae" style="background:var(--sky);color:#fff;border:0">Evening adhkar<small style="color:#e5ddff">${adhDone('e')?'Done today ✓':'After Asr'}</small></button><button data-open="as" style="background:var(--mint);color:#fff;border:0">After salah<small style="color:#e9fff8">${adhDone('s')?'Done today ✓':'After each prayer'}</small></button></div><div class="list">`+mine(DUAS).map(row).join('')+`</div>`+
+   (more.length?`<p class="note" style="margin:16px 0 8px">For bigger kids, try when you’re ready:</p><div class="list">${more.map(row).join('')}</div>`:'')+`</div>`;
+ },
+ quran(){
+  const k=K();
+  if(ui.open==='alifba'){
+   const n=Object.keys(k.letters).length;
+   return `<button class="back" data-open="">← Quran corner</button><div class="card"><span class="tag">Alif Ba</span>
+    <h3 style="font-size:24px;margin:10px 0 4px">Arabic letters</h3><p class="note" style="margin:0 0 10px">Say each letter out loud, then tap it. ${n} of 28 learned.</p>
+    <div class="bar"><i style="width:${Math.round(n/28*100)}%"></i></div></div>
+    <div class="letters">${LETTERS.map((l,i)=>`<button class="${k.letters[i]?'on':''}" data-act="letter" data-i="${i}"><span class="ar">${l[0]}</span>${l[1]}</button>`).join('')}</div>`;
+  }
+  if(ui.open){
+   const s=SURAHS.find(x=>x.id===ui.open),got=k.ayah[s.id]||[];
+   return `<button class="back" data-open="">← Quran corner</button><div class="card">
+    <span class="tag">Surah ${esc(s.name)} · ${esc(s.m)}</span>
+    <p class="ar" style="font-size:40px;text-align:center;margin:6px 0">${s.ar}</p>
+    ${audBtns('s_'+s.id,'Listen first, then read along.')}
+    <div class="mission" style="margin:14px 0"><b>What it teaches:</b> ${esc(s.lesson)}</div>
+    <p class="note">Read each ayah 3 times, then tap it.</p>
+    ${s.a.map((a,i)=>`<button class="ayah ${got.includes(i)?'on':''}" data-act="ayah" data-id="${s.id}" data-i="${i}"><span class="ar">${a[0]} ﴿${(i+1).toLocaleString('ar-EG')}﴾</span><span class="en"><span class="n">${i+1}</span>${esc(a[1])}</span></button>`).join('')}
+    <div class="bar"><i style="width:${Math.round(got.length/s.a.length*100)}%"></i></div>
+    <button class="go ${k.hifz[s.id]?'done':''}" data-act="hifz" data-id="${s.id}">${k.hifz[s.id]?'Memorised! MashaAllah ✓':'I memorised this surah  +10'}</button></div>`;
+  }
+  const row=s=>{const g=(k.ayah[s.id]||[]).length;return `<button data-open="${s.id}"><span class="dot ${k.hifz[s.id]?'on':''}"></span><span>${esc(s.name)}<small>${esc(s.m)} · ${g}/${s.a.length} ayahs practised</small></span><span class="ar">${s.ar}</span></button>`};
+  const more=SURAHS.filter(s=>(LV[s.id]||1)>k.lvl);
+  return `<div class="sec"><h2>Quran corner</h2><div class="list">
+   <button data-open="alifba" style="border-color:var(--sun)"><span class="dot ${Object.keys(k.letters).length>=28?'on':''}"></span><span>Alif Ba: Arabic letters<small>${Object.keys(k.letters).length}/28 letters learned</small></span><span class="ar">أ ب ت</span></button>
+   ${mine(SURAHS).map(row).join('')}</div>`+
+   (more.length?`<p class="note" style="margin:16px 0 8px">Next surahs, when you’re ready:</p><div class="list">${more.map(row).join('')}</div>`:'')+`</div>`;
+ },
+ lessons(){
+  const k=K(),kn=k.names||{},nc=Object.keys(kn).length;
+  if(ui.open==='names')return `<button class="back" data-open="">← Little lessons</button>
+   <div class="card"><span class="tag">Al-Asma’ al-Husna</span>
+    <h2 style="font-size:28px;margin:10px 0 4px">The 99 Names of Allah</h2>
+    <p style="margin:0">The Prophet ﷺ said Allah has 99 names, and whoever learns them will enter Jannah.</p>
+    <p class="note" style="margin:4px 0 8px">Bukhari & Muslim · Say each name and its meaning, then tap it. ${nc} of 99 learned.</p>
+    <div class="bar"><i style="width:${Math.round(nc/99*100)}%"></i></div>
+    <div class="lang" role="group" aria-label="Meaning language">${[['en','English'],['ml','മലയാളം'],['both','Both']].map(x=>`<button data-act="lang" data-v="${x[0]}" aria-pressed="${(ui.ml||'en')===x[0]}" class="${x[0]==='ml'?'ml':''}">${x[1]}</button>`).join('')}</div>
+    ${ui.ml&&ui.ml!=='en'?'<p class="note" style="margin:4px 0 0">Malayalam meanings are simple explanations for children. Parents, please check them with your teacher.</p>':''}</div>
+   <div class="names">${NAMES.map((n,i)=>`<button class="${kn[i]?'on':''}" data-act="name" data-i="${i}"><span class="num">${i+1}</span><span class="ar">${n[0]}</span><b>${esc(n[1])}</b>${ui.ml!=='ml'?`<small>${esc(n[2])}</small>`:''}${ui.ml!=='en'?`<small class="ml">${esc(NAMES_ML[i])}</small>`:''}</button>`).join('')}</div>
+   <p class="note">Parents: this list follows the narration in Tirmidhi that most books use.</p>`;
+  return `<div class="sec"><h2>Little lessons</h2></div>
+   <div class="list"><button data-open="names" style="border-color:var(--sun)"><span class="dot ${nc>=99?'on':''}"></span><span>The 99 Names of Allah<small>${nc}/99 names learned</small></span><span class="ar">الأسماء الحسنى</span></button></div>`+lessonCard(todayLesson,true)+
+   LESSONS.filter(l=>l!==todayLesson).map(l=>`<details class="card" style="padding:14px 18px"><summary style="font-weight:700;cursor:pointer;min-height:28px">${esc(l.t)}</summary><p>${esc(l.x)}</p><p class="note">${esc(l.src)} · Mission idea: ${esc(l.job)}</p></details>`).join('');
+ },
+ play(){
+  if(ui.quiz)return quizView();
+  const k=K(),got=k.quiz[today]||0;
+  const G=[['dua','Dua match','Pick the right dua'],['ayah','What comes next?','Finish the ayah'],['letter','Letter quiz','Name the letter'],['manners','Good manners','Match the lesson'],['names','Names of Allah','Pick the meaning'],['mix','Surprise mix','A bit of everything']];
+  return `<div class="sec"><h2>Play and learn</h2><p class="note" style="margin:-6px 0 12px">Each right answer is +1 star (up to ${QUIZ_DAILY} a day). Today: ${got}/${QUIZ_DAILY}.</p></div>
+   <div class="games">${G.map(g=>`<button data-act="quiz" data-id="${g[0]}">${g[1]}<small>${g[2]}</small></button>`).join('')}</div>`;
+ },
+ me(){
+  const k=K(),nb=BADGES.find(b=>k.stars<b[0]),prev=[...BADGES].reverse().find(b=>k.stars>=b[0]);
+  const lo=prev?prev[0]:0,pct=nb?Math.round((k.stars-lo)/(nb[0]-lo)*100):100;
+  return `<div class="sec"><h2>${esc(k.name)}’s stars</h2></div>
+   <div class="stats"><div><b>${k.stars}</b>stars</div><div><b>${streak(k)}</b>day streak</div><div><b>${Object.keys(k.hifz).length}</b>surahs</div></div>
+   <div class="card"><b>${nb?`${nb[0]-k.stars} more stars to “${nb[1]}”`:'You unlocked every badge!'}</b><div class="bar"><i style="width:${pct}%"></i></div>
+   <p class="note" style="margin:0">Duas known: ${Object.keys(k.known).length} of ${DUAS.length} · Letters: ${Object.keys(k.letters).length} of 28 · Names of Allah: ${Object.keys(k.names||{}).length} of 99</p></div>
+   <div class="badges">${BADGES.map(b=>`<div class="badge ${k.stars>=b[0]?'on':''}"><svg viewBox="0 0 24 24" fill="${b[2]}">${STAR}</svg><div style="font-weight:800">${b[1]}</div><div class="note">${b[0]} stars</div></div>`).join('')}</div>
+   <div class="card" style="margin-top:16px"><span class="tag">Parents’ area</span>
+    <h3 style="font-size:22px;margin:10px 0 0">Children</h3>
+    ${R.kids.map(c=>`<div class="kid"><div class="av">${esc(c.name.charAt(0).toUpperCase())}</div><div class="grow"><b>${esc(c.name)}</b><div class="note">${LEVELS[c.lvl-1][1]} · ${c.stars} stars · ${Object.keys(c.hifz).length} surahs · ${streak(c)}-day streak</div></div>
+     <button class="${c.id===R.cur?'cur':''}" data-act="switch" data-id="${c.id}">${c.id===R.cur?'Active':'Switch'}</button></div>`).join('')}
+    <button class="go" data-act="add" style="background:var(--sky)">Add another child</button>
+    <p style="font-weight:700;margin:18px 0 0">${esc(k.name)}’s age group</p>${levelPicker(k.lvl,'setlvl')}
+    <p class="note"><b>Credits:</b> Dua audio from the Hisn al-Muslim recordings at hisnmuslim.com. Other dua and adhkar audio from Hisn al-Muslim audio recordings. Quran recitation by Mishary Rashid Alafasy (2:201, 2:255, 17:24, 20:114, via VerseByVerseQuran.com) and Sa‘ad Al-Ghamdi (all 9 surahs and the 3 Quls). Hisn al-Muslim by Shaykh Sa‘id bin ‘Ali bin Wahf al-Qahtani.</p>
+    <p class="note">Everything is saved on this device and works without internet. Sit with your child for the Quran corner and listen to their recitation.</p>
+    <button class="go" data-act="reset" style="background:var(--line);color:var(--ink)">Remove ${esc(k.name)}’s progress</button></div>`;
+ }
+};
+
+function render(){
+  const k=K(),setup=!k||ui.add;
+  document.getElementById('starCount').textContent=k?k.stars:0;
+  document.getElementById('greet').textContent='Assalamu alaikum'+(k&&!setup?', '+k.name:'')+'!';
+  document.getElementById('who').style.display=R.kids.length>1&&!setup?'':'none';
+  document.getElementById('tabs').parentElement.style.display=setup?'none':'';
+  document.getElementById('tabs').innerHTML=TABS.map(t=>`<button data-tab="${t[0]}" ${ui.tab===t[0]?'aria-current="page"':''}><svg viewBox="0 0 24 24">${t[2]}</svg>${t[1]}</button>`).join('');
+  document.getElementById('view').innerHTML=setup?VIEWS.setup():VIEWS[ui.tab]();
+}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.type==='submit'&&b.form)return;
+  const d=b.dataset,k=K();
+  if(d.tab){stopAudio();ui.tab=d.tab;ui.open=d.open||null;ui.quiz=null;render();scrollTo({top:0});return}
+  if('open' in d&&!d.act){ui.open=d.open||null;render();scrollTo({top:0});return}
+  switch(d.act){
+   case 'newlvl':ui.lvl=+d.v;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));return;
+   case 'canceladd':ui.add=false;break;
+   case 'add':ui.add=true;ui.lvl=2;scrollTo({top:0});break;
+   case 'switch':R.cur=d.id;save();ui.tab='today';ui.open=null;ui.quiz=null;toast('Assalamu alaikum, '+K().name+'!');break;
+   case 'setlvl':k.lvl=+d.v;save();break;
+   case 'said':if(k.said[today]!==d.id){k.said[today]=d.id;earn(3,'Lovely dua!')}break;
+   case 'known':if(!k.known[d.id]){k.known[d.id]=1;earn(5,'You know it by heart!')}break;
+   case 'mission':{const m=k.mission[today]||(k.mission[today]=[]);if(!m.includes(d.id)){m.push(d.id);earn(2,'Mission complete!')}break}
+   case 'deed':{const m=k.deeds[today]||(k.deeds[today]=[]);if(!m.includes(d.id)){m.push(d.id);earn(1,'Good deed!')}break}
+   case 'ayah':{const a=k.ayah[d.id]||(k.ayah[d.id]=[]),i=+d.i;if(!a.includes(i)){a.push(i);earn(1,'Keep reading!')}break}
+   case 'hifz':if(!k.hifz[d.id]){k.hifz[d.id]=1;earn(10,'Surah memorised!')}break;
+   case 'letter':if(!k.letters[d.i]){k.letters[d.i]=1;earn(1,LETTERS[d.i][1]+'!')}break;
+   case 'dhikr':{const g=adhGot(d.s),a=ADHKAR.find(x=>x.id===d.id),need=adhNeed(a);if((g[a.id]||0)>=need)return;const was=adhDone(d.s);g[a.id]=(g[a.id]||0)+1;save();
+     if(!was&&adhDone(d.s)){earn(5,d.s==='m'?'Morning adhkar complete!':d.s==='s'?'After salah adhkar complete!':'Evening adhkar complete!')}
+     if(need>1&&g[a.id]<need){b.textContent='Tap after each one · '+g[a.id]+' / '+need;return}break}
+   case 'name':{k.names=k.names||{};if(!k.names[d.i]){k.names[d.i]=1;earn(d.i==dayNo%NAMES.length?2:1,NAMES[d.i][1]+'!')}break}
+   case 'play':playDua(d.id,+d.n);return;
+   case 'lang':ui.ml=d.v;try{localStorage.setItem('noorKids.ml',d.v)}catch(e){}break;
+   case 'quiz':startQuiz(d.id);break;
+   case 'qagain':startQuiz(ui.quiz.type);break;
+   case 'qexit':ui.quiz=null;break;
+   case 'qpick':{const q=ui.quiz;if(q.picked!=null)return;q.picked=+d.i;
+     if(q.picked===q.qs[q.i].ans){q.score++;if((k.quiz[today]||0)<QUIZ_DAILY){k.quiz[today]=(k.quiz[today]||0)+1;earn(1,'',true)}}break}
+   case 'qnext':ui.quiz.i++;ui.quiz.picked=null;break;
+   case 'reset':
+     if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to remove '+k.name;return}
+     R.kids=R.kids.filter(c=>c!==k);R.cur=R.kids[0]?.id||null;save();ui.tab='today';toast('Removed');break;
+   default:return;
+  }
+  render();
+});
+document.addEventListener('submit',e=>{
+  if(e.target.id!=='kidForm')return;
+  e.preventDefault();const v=document.getElementById('kidName').value.trim();if(!v)return;
+  const k=newKid(v,ui.lvl);R.kids.push(k);R.cur=k.id;save();ui.add=false;ui.tab='today';render();toast('Bismillah, '+v+'! Let’s begin.');
+});
+
+document.getElementById('dateLine').textContent=now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+' · Let’s earn some stars';
+const h=window.claude?.hot;
+h?.snapshot?.(()=>({ui}));
+const start=d=>{load();try{ui.ml=localStorage.getItem('noorKids.ml')||ui.ml}catch(e){}if(d&&d.ui)ui={...ui,...d.ui};render()};
+h?.ready?h.ready(start):start(h?.data??{});
+}
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').catch(()=>{})}</script>
+</body>
+</html>

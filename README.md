@@ -1,17 +1,18 @@
 # Noor Kids
 
-A free Islamic learning app for children aged 3–12: daily duas, morning, evening and after-salah adhkar, nine short surahs, Alif Ba, the 99 Names of Allah (English and Malayalam), little lessons on Islamic manners, quiz games, stars and badges. It works offline once opened.
+A free Islamic learning app for children aged 3–12: daily duas, morning, evening and after-salah adhkar, Al-Fatihah and the whole of Juz Amma (78–114), Alif Ba, the 99 Names of Allah (English and Malayalam), little lessons on Islamic manners, quiz games, stars and badges. It works offline once opened.
 
 ## What's in this folder
 
 | File or folder | What it is |
 |---|---|
 | `index.html` | The whole app |
-| `audio/` | 36 trimmed recordings used by the app |
+| `audio/` | 62 trimmed recordings used by the app (whole app is under 10 MB) |
 | `sw.js` | Saves the app and audio on the phone so it works offline |
-| `manifest.webmanifest`, `icons/` | Name and icon for "Add to Home Screen" |
-| `TEST_REPORT.md` | Results of the automated tests (123 checks) |
+| `manifest.webmanifest`, `icons/` | Name, icon and the WhatsApp link preview picture |
+| `TEST_REPORT.md` | Results of the automated tests (137 checks) |
 | `tests/test_noor.py` | The automated test suite |
+| `tests/quran-uthmani.txt` | The Tanzil Quran text the tests compare every ayah against |
 
 ## Put it on GitHub Pages
 
@@ -35,7 +36,8 @@ A free Islamic learning app for children aged 3–12: daily duas, morning, eveni
 
 - **Dua audio:** Hisn al-Muslim recordings from hisnmuslim.com, and other Hisn al-Muslim audio recordings.
 - **Hisn al-Muslim** by Shaykh Sa‘id bin ‘Ali bin Wahf al-Qahtani.
-- **Quran recitation:** Sa‘ad Al-Ghamdi (all nine surahs and the three Quls) and Mishary Rashid Alafasy (2:201, 2:255, 17:24, 20:114, via VerseByVerseQuran.com).
+- **Quran text:** Tanzil Project, Uthmani text version 1.1, used without changes (https://tanzil.net). Licence: Creative Commons Attribution 3.0.
+- **Quran recitation:** Sa‘ad Al-Ghamdi (Al-Fatihah, Juz Amma and the three Quls) and Mishary Rashid Alafasy (2:201, 2:255, 17:24, 20:114, via VerseByVerseQuran.com).
 - **Text sources:** each dua, lesson and hadith shows its source (Quran, Bukhari, Muslim, Abu Dawud, Tirmidhi, Nasa’i).
 
 ## Before sharing publicly

@@ -803,7 +803,7 @@ const VIEWS={
  },
  help(){
   const msg=encodeURIComponent(t('Assalamu alaikum! Noor Kids helps children learn daily duas, adhkar, short surahs and the 99 Names of Allah. It works offline: ')+APP_URL);
-  return `<div class="sec"><h2>Help and install</h2></div>`+installCard()+
+  return (K()&&!ui.add?'':`<button class="back" data-tab="today">← Back</button>`)+`<div class="sec"><h2>Help and install</h2></div>`+installCard()+
   `<div class="card"><span class="tag">How to use</span>${USE.map((u,i)=>`<p style="margin:10px 0 0"><b>${t(u[0])}:</b> ${esc(LANG==='ml'?USE_ML[i]:u[1])}</p>`).join('')}</div>
    <div class="card"><span class="tag">How to earn stars</span><div class="rw">${REWARDS.map((r,i)=>`<span>${esc(LANG==='ml'?REWARDS_ML[i]:r[0])}</span><b>+${r[1]}</b>`).join('')}</div>
     <p class="note" style="margin:10px 0 0">Each reward counts once, so stars stay fair. Stars unlock badges in the Me tab.</p></div>
@@ -843,11 +843,11 @@ const VIEWS={
 };
 
 function render(){
-  const k=K(),setup=!k||ui.add;
+  const k=K(),setup=(!k||ui.add)&&ui.tab!=='help';
   document.getElementById('starCount').textContent=k?k.stars:0;
   document.getElementById('greet').textContent='Assalamu alaikum'+(k&&!setup?', '+k.name:'')+'!';
   document.getElementById('who').style.display=R.kids.length>1&&!setup?'':'none';
-  document.getElementById('tabs').parentElement.style.display=setup?'none':'';
+  document.getElementById('tabs').parentElement.style.display=setup||!k?'none':'';
   document.getElementById('tabs').innerHTML=TABS.map(t=>`<button data-tab="${t[0]}" ${ui.tab===t[0]?'aria-current="page"':''}><svg viewBox="0 0 24 24">${t[2]}</svg>${t[1]}</button>`).join('');
   document.getElementById('view').innerHTML=setup?VIEWS.setup():VIEWS[ui.tab]();
   if(LANG==='ml'){trDOM(document.getElementById('view'));trDOM(document.getElementById('tabs'));trDOM(document.querySelector('.hi'))}

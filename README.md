@@ -10,7 +10,7 @@ A free Islamic learning app for children aged 3–12: daily duas, morning, eveni
 | `audio/` | 62 trimmed recordings used by the app (whole app is under 10 MB) |
 | `sw.js` | Saves the app and audio on the phone so it works offline |
 | `manifest.webmanifest`, `icons/` | Name, icon and the WhatsApp link preview picture |
-| `TEST_REPORT.md` | Results of the automated tests (137 checks) |
+| `TEST_REPORT.md` | Results of the automated tests (160 checks, plus upgrade and device checks) |
 | `tests/test_noor.py` | The automated test suite |
 | `tests/quran-uthmani.txt` | The Tanzil Quran text the tests compare every ayah against |
 

@@ -36,8 +36,19 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Baloo 2","Nu
 h1,h2,h3{line-height:1.1;margin:0}
 button{font:inherit;cursor:pointer;border:0;border-radius:16px;min-height:44px}
 button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
-.quran{line-height:2.2!important}
-.basm{text-align:center;font-size:28px;margin:4px 0 12px}
+:root{--qs:1}
+.quran{line-height:2.15!important;word-spacing:1px}
+.qbold .quran{font-weight:700!important;word-spacing:2px}
+.ayah .ar.quran{font-size:calc(28px*var(--qs))}
+.basm{text-align:center;font-size:calc(28px*var(--qs));margin:4px 0 12px}
+.opts .ar.quran{font-size:calc(24px*var(--qs))}
+p.ar.quran{font-size:calc(28px*var(--qs))!important}
+.card p.ar.quran[style*="text-align:center;margin:8px 0 4px"]{font-size:calc(24px*var(--qs))!important}
+.tbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
+.tbar span{font-weight:700;font-size:15px;color:var(--soft);margin-inline-end:4px}
+.tbar button{min-width:44px;background:var(--bg);color:var(--ink);border:2px solid var(--line);font-weight:800;padding:0 10px}
+.tbar button[aria-pressed=true]{border-color:var(--sky);background:var(--sky);color:#fff}
+.tbar button:disabled{opacity:.4}
 .ar{font-family:Amiri,"Noto Naskh Arabic","Geeza Pro","Traditional Arabic","Arabic Typesetting","Times New Roman",serif;direction:rtl;line-height:2}
 .wrap{max-width:620px;margin:0 auto;padding:0 16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -270,6 +281,20 @@ const LV={eat:1,sneeze:1,wcout:1,learn:1,sleep:1,parents:2,masjid:2,out:2,wake:2
 const BADGES=[[5,'First light','#ffc83d'],[20,'Little lantern','#ff6b4f'],[50,'Crescent moon','#2bb39a'],[100,'Bright star','#7b6cf0'],[200,'Quran garden','#2bb39a'],[365,'Noor champion','#ff6b4f']];
 const STAR='<path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/>';
 const QUIZ_DAILY=15;
+let parentOK=false,pinFails=0,pinWait=0;
+const pinHash=p=>{let h=5381;for(const c of 'noorkids:'+p)h=((h<<5)+h+c.charCodeAt(0))|0;return String(h>>>0)};
+const pinSet=()=>{try{return !!localStorage.getItem('noorKids.pin')}catch(e){return false}};
+const QSTEPS=[0.85,1,1.15,1.3,1.45];
+const QT={i:1,b:false};
+try{const v=JSON.parse(localStorage.getItem('noorKids.qtext')||'null');if(v){QT.i=Math.min(4,Math.max(0,v.i|0));QT.b=!!v.b}}catch(e){}
+function applyQT(){document.documentElement.style.setProperty('--qs',QSTEPS[QT.i]);document.documentElement.classList.toggle('qbold',QT.b);try{localStorage.setItem('noorKids.qtext',JSON.stringify(QT))}catch(e){}}
+applyQT();
+const big=()=>QT.b&&QT.i>=3;
+const textBar=()=>`<div class="tbar" role="group" aria-label="Quran text size"><span>Quran text</span>
+  <button type="button" data-act="qt" data-v="-1" aria-label="Smaller" ${QT.i===0?'disabled':''}>A−</button>
+  <button type="button" data-act="qt" data-v="1" aria-label="Larger" ${QT.i===4?'disabled':''}>A+</button>
+  <button type="button" data-act="qt" data-v="b" aria-pressed="${QT.b}" aria-label="Bold"><b>B</b></button>
+  <button type="button" data-act="qt" data-v="${big()?'normal':'big'}">${big()?'Back to normal':'Bold & large'}</button></div>`;
 const BASM=SURAHS[0].a[0][0]; // the Basmala exactly as in Tanzil 1:1
 const BW=BASM.split(' ');const hasBasm=x=>{const w=x.split(' ');return w.length>4&&w[1]===BW[1]&&w[2]===BW[2]&&w[3]===BW[3]};
 const ayahShow=(s,i)=>(s.n!==1&&i===0&&hasBasm(s.a[0][0]))?s.a[0][0].split(' ').slice(4).join(' '):s.a[i][0];
@@ -741,9 +766,10 @@ const VIEWS={
     <p class="ar" style="font-size:40px;text-align:center;margin:6px 0">${s.ar}</p>
     ${audBtns('s_'+s.id,'Listen first, then read along.')}
     <div class="mission" style="margin:14px 0"><b>What it teaches:</b> ${esc(s.lesson)}</div>
-    <p class="note">Read each ayah 3 times, then tap it.</p>
+    <p class="note" style="margin-bottom:0">Read each ayah 3 times, then tap it.</p>
+    ${textBar()}
     ${s.n!==1?`<p class="ar quran basm">${BASM}</p>`:''}
-    ${s.a.map((a,i)=>`<button class="ayah ${got.includes(i)?'on':''}" data-act="ayah" data-id="${s.id}" data-i="${i}"><span class="ar quran">${ayahShow(s,i)} ﴿${(i+1).toLocaleString('ar-EG')}﴾</span>${a[1]?`<span class="en qm"><span class="n">${i+1}</span>${esc(a[1])}</span>`:''}</button>`).join('')}
+    ${s.a.map((a,i)=>`<button class="ayah ${got.includes(i)?'on':''}" data-act="ayah" data-id="${s.id}" data-i="${i}"><span class="ar quran">${ayahShow(s,i)}&nbsp;﴿${(i+1).toLocaleString('ar-EG')}﴾</span>${a[1]?`<span class="en qm"><span class="n">${i+1}</span>${esc(a[1])}</span>`:''}</button>`).join('')}
     <div class="bar"><i style="width:${Math.round(got.length/s.a.length*100)}%"></i></div>
     <button class="go ${k.hifz[s.id]?'done':''}" data-act="hifz" data-id="${s.id}">${k.hifz[s.id]?'Memorised! MashaAllah ✓':'I memorised this surah  +10'}</button></div>`;
   }
@@ -804,20 +830,50 @@ const VIEWS={
    <div class="card"><b>${nb?`${nb[0]-k.stars} more stars to “${nb[1]}”`:'You unlocked every badge!'}</b><div class="bar"><i style="width:${pct}%"></i></div>
    <p class="note" style="margin:0">Duas known: ${Object.keys(k.known).length} of ${DUAS.length} · Letters: ${Object.keys(k.letters).length} of 28 · Names of Allah: ${Object.keys(k.names||{}).length} of 99</p></div>
    <div class="badges">${BADGES.map(b=>`<div class="badge ${k.stars>=b[0]?'on':''}"><svg viewBox="0 0 24 24" fill="${b[2]}">${STAR}</svg><div style="font-weight:800">${b[1]}</div><div class="note">${b[0]} stars</div></div>`).join('')}</div>
-   <div class="card" style="margin-top:16px"><span class="tag">Parents’ area</span>
-    <h3 style="font-size:22px;margin:10px 0 0">Children</h3>
+   <div class="card" style="margin-top:16px"><span class="tag">Children</span>
     ${R.kids.map(c=>`<div class="kid"><div class="av">${esc(c.name.charAt(0).toUpperCase())}</div><div class="grow"><b>${esc(c.name)}</b><div class="note">${LEVELS[c.lvl-1][1]} · ${c.stars} stars · ${Object.keys(c.hifz).length} surahs · ${streak(c)}-day streak</div></div>
-     <button class="${c.id===R.cur?'cur':''}" data-act="switch" data-id="${c.id}">${c.id===R.cur?'Active':'Switch'}</button></div>`).join('')}
+     <button class="${c.id===R.cur?'cur':''}" data-act="switch" data-id="${c.id}">${c.id===R.cur?'Active':'Switch'}</button></div>`).join('')}</div>
+   ${parentCard(k)}`;
+ }
+};
+function parentCard(k){
+  const head=`<div class="card" id="parents" style="margin-top:16px"><span class="tag">Parents’ area</span>`;
+  if(pinSet()&&!parentOK){
+    if(ui.forgot){const q=ui.forgot;return head+`<h3 style="font-size:22px;margin:10px 0 4px">Forgot the PIN?</h3>
+      <p class="note" style="margin:0 0 8px">Grown-ups only: answer this to remove the PIN.</p>
+      <form id="pinForgot"><label for="forgotIn" style="font-weight:700">What is ${q[0]} × ${q[1]}?</label>
+      <input class="field" id="forgotIn" inputmode="numeric" autocomplete="off" maxlength="3">
+      ${ui.pinMsg?`<p class="note" style="color:var(--coral);margin:6px 0 0">${esc(ui.pinMsg)}</p>`:''}
+      <button class="go">Remove PIN</button></form>
+      <button type="button" class="lnk" data-act="forgotcancel">Back</button></div>`}
+    return head+`<h3 style="font-size:22px;margin:10px 0 4px">Locked</h3>
+     <p class="note" style="margin:0 0 8px">Enter the 4-digit parent PIN to add children, change settings or remove progress.</p>
+     <form id="pinUnlock"><label for="pinIn" style="font-weight:700">Parent PIN</label>
+     <input class="field" id="pinIn" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off">
+     ${ui.pinMsg?`<p class="note" style="color:var(--coral);margin:6px 0 0">${esc(ui.pinMsg)}</p>`:''}
+     <button class="go">Unlock</button></form>
+     <button type="button" class="lnk" data-act="forgot">Forgot PIN?</button></div>`;
+  }
+  const pinBox=pinSet()
+   ?`<div class="status" style="justify-content:space-between;flex-wrap:wrap"><span>Locked with a parent PIN</span><span style="display:flex;gap:8px"><button type="button" class="lnk" data-act="lock">Lock now</button><button type="button" class="lnk" data-act="pinoff">Remove PIN</button></span></div>`
+   :`<div class="mission" style="margin-top:10px"><b>Lock this area</b> with a 4-digit PIN so children can’t change settings or remove progress.
+     <form id="pinSet" style="margin-top:8px"><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+     <div><label for="pin1" style="font-weight:700;font-size:15px">New PIN</label><input class="field" id="pin1" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off"></div>
+     <div><label for="pin2" style="font-weight:700;font-size:15px">Type it again</label><input class="field" id="pin2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off"></div></div>
+     ${ui.pinMsg?`<p class="note" style="color:var(--coral);margin:6px 0 0">${esc(ui.pinMsg)}</p>`:''}
+     <button class="go" style="background:var(--sky)">Save PIN</button></form></div>`;
+  return head+pinBox+`
     <button class="go" data-act="add" style="background:var(--sky)">Add another child</button>
     <p style="font-weight:700;margin:18px 0 0">${esc(k.name)}’s age group</p>${levelPicker(k.lvl,'setlvl')}
+    <p style="font-weight:700;margin:14px 0 0">Quran text size</p>${textBar()}
     <p style="font-weight:700;margin:14px 0 0">Hijri date</p><p class="note" style="margin:0">If the Islamic date is a day different where you live, adjust it here.</p>
     <div class="lvl">${[-1,0,1].map(v=>`<button type="button" data-act="hijadj" data-v="${v}" aria-pressed="${hijAdj()===v}">${v===0?'As shown':(v>0?'+1 day':'−1 day')}</button>`).join('')}</div>
     
     <p class="note"><b>Credits:</b> Dua audio from the Hisn al-Muslim recordings at hisnmuslim.com. Other dua and adhkar audio from Hisn al-Muslim audio recordings. Quran recitation by Mishary Rashid Alafasy (2:201, 2:255, 17:24, 20:114, via VerseByVerseQuran.com) and Sa‘ad Al-Ghamdi (Al-Fatihah, Juz Amma and the 3 Quls). Quran text: Tanzil Project (tanzil.net), Uthmani, unchanged. Hisn al-Muslim by Shaykh Sa‘id bin ‘Ali bin Wahf al-Qahtani.</p>
     <p class="note">Everything is saved on this device and works without internet. Sit with your child for the Quran corner and listen to their recitation.</p>
     <button class="go" data-act="reset" style="background:var(--line);color:var(--ink)">Remove ${esc(k.name)}’s progress</button></div>`;
- }
-};
+}
+const VIEWS_END=0;
 
 function render(){
   const k=K(),setup=(!k||ui.add)&&ui.tab!=='help';
@@ -833,14 +889,14 @@ function render(){
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||b.type==='submit'&&b.form)return;
   const d=b.dataset,k=K();
-  if(d.tab){stopAudio();ui.tab=d.tab;ui.open=d.open||null;ui.quiz=null;render();scrollTo({top:0});return}
+  if(d.tab){stopAudio();if(d.tab!=='me'){parentOK=false;ui.forgot=null;ui.pinMsg=''}ui.tab=d.tab;ui.open=d.open||null;ui.quiz=null;render();scrollTo({top:0});return}
   if('open' in d&&!d.act){ui.open=d.open||null;render();scrollTo({top:0});return}
   switch(d.act){
    case 'newlvl':ui.lvl=+d.v;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));return;
    case 'canceladd':ui.add=false;break;
-   case 'add':ui.add=true;ui.lvl=2;scrollTo({top:0});break;
+   case 'add':if(pinSet()&&!parentOK)return;ui.add=true;ui.lvl=2;scrollTo({top:0});break;
    case 'switch':R.cur=d.id;save();ui.tab='today';ui.open=null;ui.quiz=null;toast('Assalamu alaikum, '+K().name+'!');break;
-   case 'setlvl':k.lvl=+d.v;save();break;
+   case 'setlvl':if(pinSet()&&!parentOK)return;k.lvl=+d.v;save();break;
    case 'said':if(k.said[today]!==d.id){k.said[today]=d.id;earn(3,'Lovely dua!')}break;
    case 'known':if(!k.known[d.id]){k.known[d.id]=1;earn(5,'You know it by heart!')}break;
    case 'mission':{const m=k.mission[today]||(k.mission[today]=[]);if(!m.includes(d.id)){m.push(d.id);earn(2,'Mission complete!')}break}
@@ -859,6 +915,12 @@ document.addEventListener('click',e=>{
    case 'hidehint':try{localStorage.setItem('noorKids.hint','off')}catch(e){}break;
    case 'uilang':try{localStorage.setItem('noorKids.lang',d.v);if(d.v==='ml'&&!localStorage.getItem('noorKids.ml'))localStorage.setItem('noorKids.ml','ml')}catch(e){}if(d.v!==LANG){stopAudio();location.reload()}return;
    case 'hijadj':try{localStorage.setItem('noorKids.hijri',d.v)}catch(e){}showDates();break;
+   case 'qt':{const v=d.v;if(v==='-1')QT.i=Math.max(0,QT.i-1);else if(v==='1')QT.i=Math.min(4,QT.i+1);else if(v==='b')QT.b=!QT.b;else if(v==='big'){QT.i=3;QT.b=true}else if(v==='normal'){QT.i=1;QT.b=false}
+     applyQT();const y=scrollY;render();scrollTo(0,y);return}
+   case 'lock':parentOK=false;ui.pinMsg='';break;
+   case 'pinoff':try{localStorage.removeItem('noorKids.pin')}catch(e){}toast('PIN removed');break;
+   case 'forgot':{const a=6+(Math.random()*4|0),b2=6+(Math.random()*4|0);ui.forgot=[a,b2];ui.pinMsg='';break}
+   case 'forgotcancel':ui.forgot=null;ui.pinMsg='';break;
    case 'quiz':startQuiz(d.id);break;
    case 'qagain':startQuiz(ui.quiz.type);break;
    case 'qexit':ui.quiz=null;break;
@@ -866,6 +928,7 @@ document.addEventListener('click',e=>{
      if(q.picked===q.qs[q.i].ans){q.score++;if((k.quiz[today]||0)<QUIZ_DAILY){k.quiz[today]=(k.quiz[today]||0)+1;earn(1,'',true)}}break}
    case 'qnext':ui.quiz.i++;ui.quiz.picked=null;break;
    case 'reset':
+     if(pinSet()&&!parentOK)return;
      if(!b.dataset.sure){b.dataset.sure=1;b.textContent=t('Tap again to remove {a}',{a:k.name});return}
      R.kids=R.kids.filter(c=>c!==k);R.cur=R.kids[0]?.id||null;save();ui.tab='today';toast('Removed');break;
    default:return;
@@ -873,7 +936,23 @@ document.addEventListener('click',e=>{
   render();
 });
 document.addEventListener('submit',e=>{
-  if(e.target.id!=='kidForm')return;
+  const id=e.target.id;
+  if(id==='pinSet'||id==='pinUnlock'||id==='pinForgot'){
+    e.preventDefault();const val=x=>(document.getElementById(x).value||'').trim();
+    if(id==='pinSet'){const a=val('pin1'),b=val('pin2');
+      if(!/^\d{4}$/.test(a))ui.pinMsg='The PIN must be 4 numbers.';
+      else if(a!==b)ui.pinMsg='The two PINs are different. Try again.';
+      else{try{localStorage.setItem('noorKids.pin',pinHash(a))}catch(err){}parentOK=true;ui.pinMsg='';toast('Parent PIN saved')}}
+    if(id==='pinUnlock'){
+      if(Date.now()<pinWait)ui.pinMsg='Too many tries. Wait 30 seconds.';
+      else{let ok=false;try{ok=localStorage.getItem('noorKids.pin')===pinHash(val('pinIn'))}catch(err){}
+        if(ok){parentOK=true;pinFails=0;ui.pinMsg=''}else{pinFails++;ui.pinMsg='That PIN is not right.';if(pinFails>=3){pinWait=Date.now()+30000;pinFails=0;ui.pinMsg='Too many tries. Wait 30 seconds.'}}}}
+    if(id==='pinForgot'){const q=ui.forgot;
+      if(+val('forgotIn')===q[0]*q[1]){try{localStorage.removeItem('noorKids.pin')}catch(err){}ui.forgot=null;ui.pinMsg='';parentOK=false;toast('PIN removed')}
+      else ui.pinMsg='That answer is not right.'}
+    render();const pc=document.getElementById('parents');if(pc)pc.scrollIntoView({block:'start'});return;
+  }
+  if(id!=='kidForm')return;
   e.preventDefault();const v=document.getElementById('kidName').value.trim();if(!v)return;
   const k=newKid(v,ui.lvl);R.kids.push(k);R.cur=k.id;save();ui.add=false;ui.tab='today';render();toast(t('Bismillah, {a}! Let’s begin.',{a:v}));
 });

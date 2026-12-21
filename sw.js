@@ -1,5 +1,5 @@
-// Noor Kids offline cache. Change VERSION whenever you upload new files.
-const VERSION='noor-kids-v7';
+// ImanBuds offline cache. Change VERSION whenever you upload new files.
+const VERSION='noor-kids-v8';
 const FILES=[
 "./",
 "index.html",
@@ -72,7 +72,7 @@ const FILES=[
 "audio/s_buruj.mp3",
 "audio/s_ala.mp3"
 ];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
+self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==VERSION).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET')return;

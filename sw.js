@@ -1,5 +1,5 @@
 // Noor Kids offline cache. Change VERSION whenever you upload new files.
-const VERSION='noor-kids-v6';
+const VERSION='noor-kids-v7';
 const FILES=[
 "./",
 "index.html",

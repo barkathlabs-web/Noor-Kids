@@ -1,13 +1,13 @@
 {
-  "name": "Noor Kids",
-  "short_name": "Noor Kids",
-  "description": "Daily duas, adhkar, short surahs, the 99 Names of Allah and little lessons for children.",
+  "name": "ImanBuds",
+  "short_name": "ImanBuds",
+  "description": "ImanBuds – Little hearts, growing in faith. Daily duas, Quran, prayer and good manners for children. Works offline.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#fff6e6",
-  "theme_color": "#3b2d8f",
+  "theme_color": "#0e5e50",
   "icons": [
     {
       "src": "icons/icon-192.png",

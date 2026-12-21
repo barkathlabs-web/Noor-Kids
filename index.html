@@ -341,7 +341,7 @@ function offlineState(){
 }
 function hintOff(){try{return localStorage.getItem('noorKids.hint')==='off'}catch(e){return false}}
 const AUD=window.AUD||{};
-const HISN=['clothes','wc','wcout','ate','eat','sneeze'];
+const HISN=['clothes','wc','wcout','ate','eat','sneeze','out'];
 const SEQ={quls:['s_ikhlas','s_falaq','s_nas']};
 const CREDIT={...Object.fromEntries(SURAHS.map(x=>['s_'+x.id,'Recitation: Sa‘ad Al-Ghamdi'])),s_fatiha:'Recitation: Sa‘ad Al-Ghamdi',s_asr:'Recitation: Sa‘ad Al-Ghamdi',s_quraysh:'Recitation: Sa‘ad Al-Ghamdi',s_kawthar:'Recitation: Sa‘ad Al-Ghamdi',s_kafirun:'Recitation: Sa‘ad Al-Ghamdi',s_nasr:'Recitation: Sa‘ad Al-Ghamdi',learn:'Recitation: Mishary Rashid Alafasy',parents:'Recitation: Mishary Rashid Alafasy',quls:'Recitation: Sa‘ad Al-Ghamdi',good:'Recitation: Mishary Rashid Alafasy',kursi:'Recitation: Mishary Rashid Alafasy',s_ikhlas:'Recitation: Sa‘ad Al-Ghamdi',s_falaq:'Recitation: Sa‘ad Al-Ghamdi',s_nas:'Recitation: Sa‘ad Al-Ghamdi'};
 const audBtns=(id,note)=>(AUD[id]||SEQ[id])?`<div class="aud"><button data-act="play" data-id="${id}" data-n="1" class="${playing===id+'1'?'on':''}">${playing===id+'1'?'■ Stop':'▶ Listen'}</button><button data-act="play" data-id="${id}" data-n="3" class="${playing===id+'3'?'on':''}" style="${playing===id+'3'?'':'background:var(--sky)'}">${playing===id+'3'?'■ Stop':'↻ Repeat 3×'}</button></div>

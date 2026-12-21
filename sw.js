@@ -1,5 +1,5 @@
 // Noor Kids offline cache. Change VERSION whenever you upload new files.
-const VERSION='noor-kids-v4';
+const VERSION='noor-kids-v5';
 const FILES=[
 "./",
 "index.html",
@@ -67,7 +67,10 @@ const FILES=[
 "audio/s_humazah.mp3",
 "audio/s_fil.mp3",
 "audio/s_maun.mp3",
-"audio/s_masad.mp3"
+"audio/s_masad.mp3",
+"audio/s_mutaffifin.mp3",
+"audio/s_buruj.mp3",
+"audio/s_ala.mp3"
 ];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==VERSION).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
